@@ -1,0 +1,111 @@
+# Architecture
+
+Ce projet illustre une **architecture en couches** (*layered architecture*, aussi appelée *n-tier*) organisée **par couche technique** (*package-by-layer*) et inspirée du **Service Layer pattern** de Martin Fowler.
+
+> **Ce que ce projet n'est pas** : ce n'est pas de la *Clean Architecture*, de l'*Onion Architecture* ou de l'*Hexagonal Architecture* au sens strict. Dans ces modèles, les dépendances sont inversées via des ports/interfaces et le domaine ne dépend jamais de l'infrastructure. Ici, la dépendance `service → repository` pointe directement vers une couche concrète : c'est du *layered* classique, volontairement simple.
+
+---
+
+## Couches et responsabilités
+
+| Dossier | Responsabilité unique | Ce qu'on y met |
+| --- | --- | --- |
+| `config/` | Charger et valider la configuration technique. | Lecture de l'environnement, validation Joi. Pas de logique métier. |
+| `routes/` | Déclarer le contrat HTTP. | Méthode + chemin → middlewares + contrôleur. Aucune décision métier. |
+| `middlewares/` | Traiter une préoccupation transversale du cycle HTTP. | Auth, validation, rate-limit, 404, gestion des erreurs. Un middleware = une tâche. |
+| `validators/` | Vérifier la **forme** des entrées HTTP. | Schémas Joi pour body/params/query. Pas de règle métier, pas de BDD. |
+| `controllers/` | Adapter HTTP ↔ cas d'usage. | Lire `req`, appeler un service, écrire `res`. Pas de logique métier, pas de BDD. |
+| `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories`. Aucun accès à `req`/`res` ni à Prisma. |
+| `repositories/` | Accéder à la base de données. | Requêtes et mutations via Prisma. Aucune règle métier, aucune connaissance de HTTP. |
+| `rules/` | Vérifier une règle métier pure. | Fonctions qui examinent les données et lèvent une erreur typée si la règle échoue. Pas d'I/O. |
+| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`. |
+| `builders/` | Assembler des données déjà déterminées. | Construire l'objet final (ex. payload Prisma). Ne choisit rien, ne lit rien, ne lève aucune erreur métier. |
+| `utils/` | Fournir des fonctions techniques génériques. | Dates, formatage, manipulation pure. Indépendant du métier et de l'I/O. |
+| `errors/` | Définir les erreurs applicatives. | `AppError`, codes stables, fabriques par domaine. |
+| `integrations/` | Encapsuler un système externe. | Email, paiement, stockage… Appelés derrière un repository. |
+| `constants/` | Centraliser les valeurs partagées. | Statuts HTTP, enums, messages stables. |
+
+---
+
+## Sens des dépendances
+
+Le flux descend toujours, sans cycle :
+
+```text
+HTTP
+ ↓
+routes → middlewares / validators
+ ↓
+controllers
+ ↓
+services ──────────────┬──────────────┐
+ ↓                     ↓              ↓
+repositories          rules         builders
+ ↓
+lib/prisma → PostgreSQL
+```
+
+Règles :
+
+- `routes` et `controllers` appellent les `services`.
+- Un `service` peut appeler `rules`, `helpers`, `builders` et `repositories`.
+- Un `helper` peut appeler `rules`, `builders` et `repositories`.
+- Un `builder` n'appelle **personne**.
+- Une `rule` n'appelle **personne** (et n'a aucune I/O).
+- Un `repository` n'appelle **aucune couche métier** ; il peut déléguer à `integrations`.
+- Seul un `repository` importe `lib/prisma`. Aucune autre couche ne connaît Prisma.
+
+---
+
+## Frontières entre couches métier
+
+- **`rules/`** répond à « *cette opération respecte-t-elle la règle ?* ». Une règle échouée lève une erreur métier typée ; elle ne répond jamais elle-même.
+- **`helpers/`** répond à « *quelles données retenir, et quel traitement métier réutilisable appliquer ?* ». Il porte la logique conditionnelle, délègue les vérifications aux `rules`, l'accès aux données aux `repositories` et l'assemblage aux `builders`.
+- **`builders/`** répond uniquement à « *comment mettre ces données dans la forme attendue ?* ». Aucun choix, aucune condition, aucune I/O.
+- **`services/`** répond à « *dans quel ordre appeler les opérations de ce cas d'usage ?* ». Orchestration linéaire uniquement.
+
+> **Convention de ce projet** : par choix pédagogique, un `service` ne contient ni `if`, ni `switch`, ni calcul, ni assemblage. Toute décision conditionnelle vit dans une `rule` ou un `helper`. Ce n'est pas un standard universel : c'est une contrainte assumée pour rendre chaque couche immédiatement identifiable.
+
+---
+
+## Flux d'une erreur
+
+```text
+rule / helper / repository
+   ↓ lève une AppError (ou une erreur technique Prisma/JWT)
+service → controller → middleware errorHandler
+   ↓ normalizeError() traduit le technique en applicatif
+réponse JSON { success: false, statusCode, message, data: null }
+```
+
+- Les couches métier **lèvent** des erreurs ; elles ne construisent jamais de réponse HTTP.
+- Seul `middlewares/errorHandler` **traduit** une erreur en réponse HTTP.
+- `middlewares/errorNormalizer` convertit les erreurs techniques (Prisma `P2002`, JWT…) en erreurs applicatives.
+
+---
+
+## Convention de nommage
+
+| Élément | Convention | Exemple |
+| --- | --- | --- |
+| Fichier de couche | `<domaine>.<couche>.js` | `loan.service.js`, `book.repository.js` |
+| Contrôleur | `<domaine>.controller.js` | `loan.controller.js` |
+| Service | `<domaine>.service.js` | `loan.service.js` |
+| Repository | `<domaine>.repository.js` | `loan.repository.js` |
+| Rule | `<domaine>.<règle>.rule.js` | `loan.borrowLimit.rule.js` |
+| Builder | `<domaine>.<objet>.builder.js` | `loan.payload.builder.js` |
+| Validator | `<domaine>.validator.js` | `loan.validator.js` |
+| Route | `<domaine>.routes.js` | `loan.routes.js` |
+
+---
+
+## Critère de décision
+
+Avant d'ajouter une couche ou un fichier, se poser la question : **« quel est son unique motif de changement ? »**
+
+- Une règle métier change → `rules/`.
+- La façon d'assembler un objet change → `builders/`.
+- La façon d'accéder aux données change → `repositories/`.
+- L'ordre des étapes d'un cas d'usage change → `services/`.
+
+Si une réponse touche plusieurs couches, c'est souvent le signe qu'un fichier mélange des responsabilités.

@@ -1,0 +1,42 @@
+{
+  "name": "layered-backend-architecture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API Node.js/Express démontrant une architecture en couches à responsabilité unique, avec persistance isolée via repositories.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "build": "prisma generate && prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "argon2": "^0.44.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "prisma": "^7.10.0",
+    "supertest": "^7.1.0"
+  }
+}
