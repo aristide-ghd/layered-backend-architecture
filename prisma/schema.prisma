@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ═══════════════════════════════════════════════════════════
+// ENUMS
+// ═══════════════════════════════════════════════════════════
+
+/// Rôle d'un utilisateur de l'application (personnel de la bibliothèque)
+enum Role {
+  /// Administrateur : accès complet à l'application
+  ADMIN
+  /// Bibliothécaire : gestion courante du catalogue et des prêts
+  LIBRARIAN
+}
+
+/// Statut d'un membre de la bibliothèque
+enum MemberStatus {
+  /// Membre actif, autorisé à emprunter
+  ACTIVE
+  /// Membre suspendu, emprunts bloqués
+  SUSPENDED
+}
+
+/// Statut d'un prêt
+enum LoanStatus {
+  /// Prêt en cours
+  ACTIVE
+  /// Livre rendu
+  RETURNED
+  /// Prêt en retard
+  OVERDUE
+}
+
+// ═══════════════════════════════════════════════════════════
+// USER (Utilisateur)
+// ═══════════════════════════════════════════════════════════
+model User {
+  // ── Identité ──────────────────────────────────────────
+  /// Identifiant unique (UUID)
+  id           String @id @default(dbgenerated("gen_random_uuid()"))
+  /// Adresse email unique (identifiant de connexion)
+  email        String @unique
+  /// Mot de passe hashé (argon2)
+  passwordHash String
+  /// Nom complet
+  name         String
+  /// Rôle applicatif (admin ou bibliothécaire)
+  role         Role   @default(LIBRARIAN)
+
+  // ── Horodatage ────────────────────────────────────────
+  /// Date de création
+  createdAt DateTime @default(now())
+  /// Date de dernière mise à jour
+  updatedAt DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════════════
+// MEMBER (Membre)
+// ═══════════════════════════════════════════════════════════
+model Member {
+  // ── Identité ──────────────────────────────────────────
+  /// Identifiant unique (UUID)
+  id     String  @id @default(dbgenerated("gen_random_uuid()"))
+  /// Nom complet du membre
+  name   String
+  /// Adresse email unique
+  email  String  @unique
+  /// Numéro de téléphone (optionnel)
+  phone  String?
+  /// Statut du membre
+  status MemberStatus @default(ACTIVE)
+
+  // ── Relations ─────────────────────────────────────────
+  /// Prêts associés à ce membre
+  loans Loan[]
+
+  // ── Horodatage ────────────────────────────────────────
+  /// Date de création
+  createdAt DateTime @default(now())
+  /// Date de dernière mise à jour
+  updatedAt DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════════════
+// BOOK (Livre)
+// ═══════════════════════════════════════════════════════════
+model Book {
+  // ── Identité ──────────────────────────────────────────
+  /// Identifiant unique (UUID)
+  id     String @id @default(dbgenerated("gen_random_uuid()"))
+  /// Titre du livre
+  title  String
+  /// Auteur du livre
+  author String
+  /// ISBN unique du livre
+  isbn   String @unique
+
+  // ── Stock ─────────────────────────────────────────────
+  /// Nombre total d'exemplaires possédés
+  copiesTotal     Int @default(1)
+  /// Nombre d'exemplaires actuellement disponibles
+  copiesAvailable Int @default(1)
+
+  // ── Relations ─────────────────────────────────────────
+  /// Prêts associés à ce livre
+  loans Loan[]
+
+  // ── Horodatage ────────────────────────────────────────
+  /// Date de création
+  createdAt DateTime @default(now())
+  /// Date de dernière mise à jour
+  updatedAt DateTime @updatedAt
+}
+
+// ═══════════════════════════════════════════════════════════
+// LOAN (Prêt)
+// ═══════════════════════════════════════════════════════════
+model Loan {
+  // ── Identité ──────────────────────────────────────────
+  /// Identifiant unique (UUID)
+  id String @id @default(dbgenerated("gen_random_uuid()"))
+
+  // ── Relations ─────────────────────────────────────────
+  /// Identifiant du livre prêté
+  bookId   String
+  /// Identifiant du membre emprunteur
+  memberId String
+  /// Livre concerné par le prêt
+  book     Book   @relation(fields: [bookId], references: [id])
+  /// Membre emprunteur
+  member   Member @relation(fields: [memberId], references: [id])
+
+  // ── Prêt ──────────────────────────────────────────────
+  /// Statut du prêt
+  status     LoanStatus @default(ACTIVE)
+  /// Date d'emprunt
+  borrowedAt DateTime   @default(now())
+  /// Date d'échéance de retour
+  dueAt      DateTime
+  /// Date de retour effectif (null tant que le livre n'est pas rendu)
+  returnedAt DateTime?
+  /// Montant de l'amende (0 si aucun retard)
+  fineAmount Decimal    @default(0) @db.Decimal(10, 2)
+
+  // ── Horodatage ────────────────────────────────────────
+  /// Date de création
+  createdAt DateTime @default(now())
+  /// Date de dernière mise à jour
+  updatedAt DateTime @updatedAt
+
+  // ── Index ─────────────────────────────────────────────
+  @@index([bookId])
+  @@index([memberId])
+  @@index([status])
+}
