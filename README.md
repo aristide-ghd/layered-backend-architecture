@@ -1,2 +1,124 @@
 # layered-backend-architecture
-Projet de démonstration d'une architecture backend en couches : services d'orchestration, règles métier, builders et repositories, avec un sens de dépendance strict. Domaine d'exemple: gestion de prêts de bibliothèque.
+
+Projet de démonstration d'une **architecture backend en couches** (n-tier) avec
+responsabilité unique par couche, sens de dépendance strict et persistance isolée
+dans les repositories.
+
+**Domaine d'exemple :** gestion de prêts de bibliothèque — livres, membres, prêts,
+règles métier (quota, disponibilité, retards, amendes).
+
+> Ce projet illustre du *layered* classique (`package-by-layer` + *Service Layer
+> pattern*). Ce **n'est pas** de la Clean/Hexagonal Architecture stricte. Voir
+> [`src/ARCHITECTURE.md`](src/ARCHITECTURE.md).
+
+## Stack
+
+| Domaine | Technologie |
+| --- | --- |
+| Runtime | Node.js >= 22 |
+| Framework | Express 5 |
+| Base de données | PostgreSQL |
+| ORM | Prisma 7 |
+| Validation | Joi |
+| Auth | JWT (access + refresh cookie httpOnly), argon2 |
+| Sécurité | Helmet, CORS (whitelist) |
+| Tests | Jest + Supertest |
+
+## Démarrage
+
+```bash
+cp .env.example .env      # renseigner DATABASE_URL et JWT_SECRET
+docker compose up -d      # PostgreSQL local (optionnel si base distante type Neon)
+npm install               # génère aussi le client Prisma (postinstall)
+npm run db:migrate        # crée/applique la première migration
+npm run dev               # http://localhost:3000
+```
+
+> Base distante (Neon, Supabase…) : remplacez simplement `DATABASE_URL` dans
+> `.env` par la chaîne de connexion fournie, et ignorez `docker compose up -d`.
+
+Le serveur expose `GET /` (« API is running ») et monte l'API sous `/api/v1`.
+
+## Scripts
+
+| Commande | Description |
+| --- | --- |
+| `npm run dev` | Serveur en développement (`node --watch`) |
+| `npm start` | Serveur en production |
+| `npm run build` | `prisma generate` + `prisma migrate deploy` |
+| `npm run db:migrate` | Crée/applique une migration en développement |
+| `npm run db:deploy` | Applique les migrations en attente |
+| `npm run db:push` | Pousse le schéma sans migration |
+| `npm run db:studio` | Prisma Studio |
+| `npm test` / `test:watch` / `test:coverage` | Tests Jest |
+
+## Architecture en un coup d'œil
+
+```text
+HTTP
+ ↓
+routes → middlewares / validators
+ ↓
+controllers          (adaptation HTTP)
+ ↓
+services             (orchestration d'un cas d'usage)
+ ↓
+rules / helpers / builders   (métier)
+ ↓
+repositories         (accès aux données)
+ ↓
+lib/prisma → PostgreSQL
+```
+
+| Couche | Responsabilité unique |
+| --- | --- |
+| `routes/` | Déclarer les endpoints et brancher les middlewares. |
+| `middlewares/` | Traitement transversal HTTP (validation, erreurs, auth…). |
+| `validators/` | Vérifier la forme des entrées (Joi). |
+| `controllers/` | Lire `req`, appeler un service, écrire `res`. |
+| `services/` | Orchestrer : enchaîner les opérations, sans logique métier. |
+| `repositories/` | Seule couche qui parle à Prisma. |
+| `rules/` | Vérifier une règle métier et lever une erreur typée. |
+| `helpers/` | Porter un traitement métier réutilisable et conditionnel. |
+| `builders/` | Assembler un objet prêt à persister. |
+| `utils/` | Fonctions techniques génériques. |
+| `errors/` | `AppError`, codes et fabriques d'erreurs. |
+| `integrations/` | Adaptateurs vers des systèmes externes. |
+| `constants/` | Valeurs partagées (statuts HTTP, enums…). |
+
+Détail complet des frontières et du sens des dépendances :
+[`src/ARCHITECTURE.md`](src/ARCHITECTURE.md).
+
+## Structure
+
+```text
+.
+├── lib/prisma.js          # client Prisma (frontière d'I/O)
+├── prisma/schema.prisma   # modèles : User, Book, Member, Loan
+├── server.js              # point d'entrée HTTP
+├── src/
+│   ├── app.js             # assemblage Express
+│   ├── ARCHITECTURE.md    # documentation de l'architecture
+│   ├── config/            # configuration validée (Joi)
+│   ├── constants/
+│   ├── errors/
+│   ├── middlewares/
+│   ├── routes/
+│   ├── controllers/       # (à implémenter)
+│   ├── services/          # (à implémenter)
+│   ├── repositories/      # (à implémenter)
+│   ├── rules/             # (à implémenter)
+│   ├── helpers/           # (à implémenter)
+│   ├── builders/          # (à implémenter)
+│   ├── validators/        # (à implémenter)
+│   ├── integrations/      # (à implémenter)
+│   └── utils/
+└── tests/                 # (via src/tests)
+```
+
+## Statut
+
+Socle en place : configuration, gestion centralisée des erreurs, middlewares
+transverses, schéma Prisma. Les couches métier (`controllers`, `services`,
+`repositories`, `rules`, `helpers`, `builders`, `validators`) seront remplies
+tranche par tranche, en commençant par `loans`.

@@ -1,0 +1,19 @@
+# Dépendances
+node_modules/
+
+# Secrets / configuration locale
+.env
+.env.*
+!.env.example
+
+# Artefacts
+coverage/
+dist/
+uploads/
+*.log
+npm-debug.log*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
