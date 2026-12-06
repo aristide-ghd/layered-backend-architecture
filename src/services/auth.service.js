@@ -1,7 +1,7 @@
 const repositories = require('../repositories');
 const helpers = require('../helpers');
 
-/** Orchestration du cas d'usage d'inscription. */
+/** Enchaîne la préparation de l'inscription puis crée l'utilisateur. */
 exports.register = async (data) => {
     const payload = await helpers.prepareRegistration(data);
 
