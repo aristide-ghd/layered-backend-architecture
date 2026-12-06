@@ -2,8 +2,8 @@
  * Point d'entrée de la couche builders.
  */
 
-const userPayloadBuilder = require('./user.payload.builder');
+const userCreatePayloadBuilder = require('./user.createPayload.builder');
 
 module.exports = {
-    ...userPayloadBuilder,
+    ...userCreatePayloadBuilder,
 };
