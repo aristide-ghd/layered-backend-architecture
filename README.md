@@ -11,6 +11,12 @@ règles métier (quota, disponibilité, retards, amendes).
 > pattern*). Ce **n'est pas** de la Clean/Hexagonal Architecture stricte. Voir
 > [`src/ARCHITECTURE.md`](src/ARCHITECTURE.md).
 
+## Documentation
+
+Documentation détaillée de l'API dans [`docs/`](docs/README.md) :
+[API](docs/API.md), [authentification](docs/AUTH.md), [domaine](docs/DOMAIN.md),
+[erreurs](docs/ERRORS.md), [changelog](docs/CHANGELOG.md).
+
 ## Stack
 
 | Domaine | Technologie |
