@@ -1,13 +1,7 @@
 const { prisma } = require('../../lib/prisma');
 const views = require('../views');
 
-/**
- * Accès aux données du modèle User.
- *
- * Seule couche qui parle à Prisma pour les utilisateurs. Aucune règle métier,
- * aucune connaissance de HTTP. La projection de lecture est fournie par les
- * vues et appliquée via `select`.
- */
+// Accès aux données User via Prisma, avec projection appliquée par la vue.
 
 exports.findByEmail = (email, select = views.USER_PUBLIC_VIEW) => prisma.user.findUnique({
     where: { email },
