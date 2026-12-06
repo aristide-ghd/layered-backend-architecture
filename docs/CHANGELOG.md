@@ -28,7 +28,8 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
     - projection publique des données (sans `passwordHash`).
 - Barrels par couche et documentation de l'architecture.
 - Prettier pour le formatage du code.
-- Documentation API dans `docs/` (index, API, auth, domaine, erreurs).
+- Documentation API organisée par domaine dans `docs/` (index, `auth/`,
+  changelog).
 
 ### Modifié
 
