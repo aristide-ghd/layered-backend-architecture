@@ -5,10 +5,10 @@ const builders = require('../builders');
 
 /** Prépare l'inscription : vérifie l'email, hache le mot de passe et assemble le payload. */
 exports.prepareRegistration = async ({ name, email, password }) => {
-    const existingUser = await repositories.findByEmail(email);
+    const existingUser = await repositories.findUserByEmail(email);
     rules.assertEmailAvailable(existingUser);
 
     const passwordHash = await utils.hash(password);
 
-    return builders.build({ name, email, passwordHash });
+    return builders.buildUserCreatePayload({ name, email, passwordHash });
 };

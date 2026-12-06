@@ -5,5 +5,5 @@ const helpers = require('../helpers');
 exports.register = async (data) => {
     const payload = await helpers.prepareRegistration(data);
 
-    return repositories.create(payload);
+    return repositories.createUser(payload);
 };

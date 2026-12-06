@@ -91,29 +91,29 @@ réponse JSON { success: false, statusCode, message, data: null }
 
 | Élément | Convention | Exemple |
 | --- | --- | --- |
-| Fichier de couche | `<domaine>[.<sujet>].<couche>.js` | `auth.register.service.js`, `book.repository.js` |
-| Contrôleur | `<domaine>.controller.js` | `loan.controller.js` |
-| Service | `<domaine>.<cas d'usage>.service.js` | `auth.register.service.js` |
-| Repository | `<domaine>.repository.js` | `loan.repository.js` |
-| Rule | `<domaine>.<règle>.rule.js` | `loan.borrowLimit.rule.js` |
-| Helper | `<domaine>.<sujet>.helper.js` | `auth.register.helper.js` |
-| Builder | `<domaine>.<objet>.builder.js` | `user.createPayload.builder.js` |
+| Fichier de couche | `<domaine>.<couche>.js` | `auth.service.js`, `user.repository.js` |
+| Contrôleur | `<domaine>.controller.js` | `auth.controller.js` |
+| Service | `<domaine>.service.js` | `auth.service.js` |
+| Repository | `<domaine>.repository.js` | `user.repository.js` |
+| Rule | `<domaine>.<règle>.rule.js` | `auth.emailAvailable.rule.js` |
+| Helper | `<domaine>.helper.js` | `auth.helper.js` |
+| Builder | `<domaine>.builder.js` | `user.builder.js` |
 | Vue | `<domaine>.view.js` | `user.view.js` |
-| Validator | `<domaine>.<cas d'usage>.validator.js` | `auth.register.validator.js` |
-| Route | `<domaine>.routes.js` | `loan.routes.js` |
+| Validator | `<domaine>.validator.js` | `auth.validator.js` |
+| Route | `<domaine>.routes.js` | `auth.routes.js` |
 
-> Un fichier par domaine suffit tant qu'il n'a qu'une responsabilité (`controller`, `routes`, `repository`, `view`). Dès qu'une couche porte plusieurs fichiers pour un même domaine (`services`, `helpers`, `builders`, `validators`, `rules`), on ajoute un segment `<sujet>` (cas d'usage ou objet) au nom du fichier.
+> Un seul fichier par domaine et par couche : il regroupe toutes les fonctions du domaine pour cette couche (`auth.service.js` contiendra `register`, puis `login`, etc.). Seule exception : `rules/`, où une règle = un fichier. Comme les barrels agrègent plusieurs domaines par spread, les fonctions génériques sont qualifiées par domaine (`createUser`, `findUserByEmail`, `buildUserCreatePayload`) pour éviter les collisions.
 
 ### Barrels de couche
 
 Chaque couche (`repositories`, `rules`, `helpers`, `builders`, `utils`, `validators`, `views`) expose un `index.js` qui réexporte ses modules et sert de point d'entrée unique :
 
 ```js
-// src/services/auth.register.service.js
+// src/services/auth.service.js
 const repositories = require('../repositories');
 const helpers = require('../helpers');
 
-helpers.prepareRegistration(data).then((payload) => repositories.create(payload));
+helpers.prepareRegistration(data).then((payload) => repositories.createUser(payload));
 ```
 
 - Le barrel agrège ses modules par spread : `module.exports = { ...userRepository };`.
