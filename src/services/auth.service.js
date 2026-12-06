@@ -1,5 +1,5 @@
-const userRepository = require('../repositories/user.repository');
-const authHelper = require('../helpers/auth.helper');
+const repositories = require('../repositories');
+const helpers = require('../helpers');
 
 /**
  * Orchestration du cas d'usage d'inscription.
@@ -14,7 +14,7 @@ const authHelper = require('../helpers/auth.helper');
  * @returns {Promise<object>} Utilisateur créé (projection publique)
  */
 exports.register = async (data) => {
-    const payload = await authHelper.prepareRegistration(data);
+    const payload = await helpers.prepareRegistration(data);
 
-    return userRepository.create(payload);
+    return repositories.create(payload);
 };

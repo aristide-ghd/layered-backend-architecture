@@ -1,7 +1,7 @@
-const userRepository = require('../repositories/user.repository');
-const passwordUtil = require('../utils/password.util');
-const { assertEmailAvailable } = require('../rules/auth.emailAvailable.rule');
-const userPayloadBuilder = require('../builders/user.payload.builder');
+const repositories = require('../repositories');
+const utils = require('../utils');
+const rules = require('../rules');
+const builders = require('../builders');
 
 /**
  * Prépare l'inscription d'un utilisateur.
@@ -17,10 +17,10 @@ const userPayloadBuilder = require('../builders/user.payload.builder');
  * @returns {Promise<object>} Payload de création
  */
 exports.prepareRegistration = async ({ name, email, password }) => {
-    const existingUser = await userRepository.findByEmail(email);
-    assertEmailAvailable(existingUser);
+    const existingUser = await repositories.findByEmail(email);
+    rules.assertEmailAvailable(existingUser);
 
-    const passwordHash = await passwordUtil.hash(password);
+    const passwordHash = await utils.hash(password);
 
-    return userPayloadBuilder.build({ name, email, passwordHash });
+    return builders.build({ name, email, passwordHash });
 };

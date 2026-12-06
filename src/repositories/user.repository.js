@@ -1,5 +1,5 @@
 const { prisma } = require('../../lib/prisma');
-const { USER_PUBLIC_VIEW } = require('../views/user.view');
+const views = require('../views');
 
 /**
  * Accès aux données du modèle User.
@@ -9,12 +9,12 @@ const { USER_PUBLIC_VIEW } = require('../views/user.view');
  * vues et appliquée via `select`.
  */
 
-exports.findByEmail = (email, select = USER_PUBLIC_VIEW) => prisma.user.findUnique({
+exports.findByEmail = (email, select = views.USER_PUBLIC_VIEW) => prisma.user.findUnique({
     where: { email },
     select,
 });
 
 exports.create = (data) => prisma.user.create({
     data,
-    select: USER_PUBLIC_VIEW,
+    select: views.USER_PUBLIC_VIEW,
 });
