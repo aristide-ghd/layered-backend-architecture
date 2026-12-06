@@ -28,22 +28,29 @@ app.use(express.urlencoded({ extended: true }));
 const allowedOrigins = [
     ...config.cors.allowedOrigins,
     ...(config.cors.frontendUrl
-        ? config.cors.frontendUrl.split(',').map((url) => url.trim()).filter(Boolean)
+        ? config.cors.frontendUrl
+              .split(',')
+              .map((url) => url.trim())
+              .filter(Boolean)
         : []),
 ];
 
-app.use(cors({
-    origin: (origin, callback) => {
-        // Requêtes sans origin : Postman, curl, applications mobiles
-        if (!origin || allowedOrigins.includes(origin)) {
-            return callback(null, true);
-        }
-        return callback(errors.forbiddenError('Origine non autorisée par CORS.'));
-    },
-    credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-}));
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            // Requêtes sans origin : Postman, curl, applications mobiles
+            if (!origin || allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+            return callback(
+                errors.forbiddenError('Origine non autorisée par CORS.'),
+            );
+        },
+        credentials: true,
+        allowedHeaders: ['Content-Type', 'Authorization'],
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    }),
+);
 
 // Health check
 app.get('/', (req, res) => res.send('API is running'));

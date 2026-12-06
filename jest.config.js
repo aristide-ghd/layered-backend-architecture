@@ -4,10 +4,7 @@
 module.exports = {
     testEnvironment: 'node',
     testMatch: ['**/tests/**/*.test.js'],
-    collectCoverageFrom: [
-        'src/**/*.js',
-        '!src/config/**',
-    ],
+    collectCoverageFrom: ['src/**/*.js', '!src/config/**'],
     coverageDirectory: 'coverage',
     coverageReporters: ['text', 'lcov', 'html'],
     testTimeout: 30000,

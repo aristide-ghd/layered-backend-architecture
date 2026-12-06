@@ -19,6 +19,8 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "format": "prettier --write \"**/*.{js,json}\"",
+    "format:check": "prettier --check \"**/*.{js,json}\"",
     "postinstall": "prisma generate"
   },
   "dependencies": {
@@ -36,6 +38,7 @@
   },
   "devDependencies": {
     "jest": "^30.5.2",
+    "prettier": "^3.10.2",
     "prisma": "^7.10.0",
     "supertest": "^7.1.0"
   }

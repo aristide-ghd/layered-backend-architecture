@@ -16,8 +16,7 @@ const envSchema = Joi.object({
         .valid('development', 'production', 'test')
         .default('development'),
 
-    PORT: Joi.number()
-        .default(3000),
+    PORT: Joi.number().default(3000),
 
     DATABASE_URL: Joi.string()
         .required()
@@ -28,22 +27,17 @@ const envSchema = Joi.object({
         .required()
         .description('Secret JWT (32 caractères minimum)'),
 
-    JWT_EXPIRES_IN: Joi.string()
-        .default('15m'),
+    JWT_EXPIRES_IN: Joi.string().default('15m'),
 
-    JWT_REFRESH_EXPIRES_IN: Joi.string()
-        .default('7d'),
+    JWT_REFRESH_EXPIRES_IN: Joi.string().default('7d'),
 
     ALLOWED_ORIGINS: Joi.string()
         .allow('')
         .description('Origines CORS autorisées, séparées par des virgules'),
 
-    FRONTEND_URL: Joi.string()
-        .allow(''),
+    FRONTEND_URL: Joi.string().allow(''),
 
-    BACKEND_URL: Joi.string()
-        .uri()
-        .allow(''),
+    BACKEND_URL: Joi.string().uri().allow(''),
 }).unknown();
 
 const { error, value: envVars } = envSchema.validate(process.env, {
@@ -52,13 +46,19 @@ const { error, value: envVars } = envSchema.validate(process.env, {
 });
 
 if (error) {
-    const details = error.details.map((detail) => `  - ${detail.message}`).join('\n');
+    const details = error.details
+        .map((detail) => `  - ${detail.message}`)
+        .join('\n');
     throw new Error(`Erreur de validation de la configuration:\n${details}`);
 }
 
-const splitOrigins = (value) => value
-    ? value.split(',').map((origin) => origin.trim()).filter(Boolean)
-    : [];
+const splitOrigins = (value) =>
+    value
+        ? value
+              .split(',')
+              .map((origin) => origin.trim())
+              .filter(Boolean)
+        : [];
 
 module.exports = {
     port: envVars.PORT,

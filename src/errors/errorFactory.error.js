@@ -7,8 +7,5 @@ const AppError = require('./appError.error');
  * (400, 401, 404…) et `errorCode` le code métier stable (ex: 'USER_NOT_FOUND').
  * Retourne une `AppError`.
  */
-exports.createError = (message, statusCode, errorCode) => new AppError(
-    message,
-    statusCode,
-    errorCode
-);
+exports.createError = (message, statusCode, errorCode) =>
+    new AppError(message, statusCode, errorCode);
