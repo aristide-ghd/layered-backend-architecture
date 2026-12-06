@@ -8,7 +8,7 @@ const errors = require('../errors');
  *
  * @param {object|null} existingUser - Utilisateur déjà associé à l'email, ou null
  */
-module.exports = (existingUser) => {
+exports.assertEmailAvailable = (existingUser) => {
     if (existingUser) {
         throw errors.emailAlreadyExistsError();
     }
