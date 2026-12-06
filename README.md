@@ -14,8 +14,9 @@ règles métier (quota, disponibilité, retards, amendes).
 ## Documentation
 
 Documentation détaillée de l'API dans [`docs/`](docs/README.md) :
-[domaine auth](docs/auth/README.md), [erreurs auth](docs/auth/errors.md),
-[changelog](docs/CHANGELOG.md).
+[domaine auth](docs/auth/README.md),
+[endpoint d'inscription](docs/auth/api/01-authentication.md),
+[annexes](docs/auth/api/99-annexes.md), [changelog](docs/CHANGELOG.md).
 
 ## Stack
 

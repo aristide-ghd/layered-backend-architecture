@@ -1,0 +1,30 @@
+# 🤖 Protocole de mise à jour de la documentation
+
+À lire avant de documenter une nouvelle route ou de modifier l'API existante.
+
+---
+
+## ✅ Checklist
+
+Pour chaque nouvel endpoint ou modification de contrat :
+
+- [ ] Documenter l'endpoint dans `docs/<domaine>/api/NN-<section>.md`.
+- [ ] Mettre à jour les codes d'erreur dans `docs/<domaine>/api/99-annexes.md`.
+- [ ] Mettre à jour la table des matières et les statistiques de `docs/<domaine>/README.md`.
+- [ ] Mettre à jour la table des matières, les statistiques et la date de `docs/README.md`.
+- [ ] Ajouter une entrée dans `docs/CHANGELOG.md`.
+- [ ] Mettre à jour `src/ARCHITECTURE.md` si les conventions changent.
+- [ ] Vérifier que seules les fonctionnalités **implémentées** sont documentées.
+
+---
+
+## 📂 Règle d'organisation
+
+- Un dossier par domaine : `docs/<domaine>/`.
+- Un fichier par section d'API : `docs/<domaine>/api/NN-<section>.md`.
+- Les annexes du domaine : `docs/<domaine>/api/99-annexes.md`.
+- Le changelog reste global : `docs/CHANGELOG.md`.
+
+---
+
+**Dernière mise à jour** : 6 décembre 2026
