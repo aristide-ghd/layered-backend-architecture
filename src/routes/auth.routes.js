@@ -13,4 +13,4 @@ router.post(
     authController.register,
 );
 
-exports.router = router;
+module.exports = router;
