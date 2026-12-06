@@ -1,7 +1,7 @@
 const authService = require('../services/auth.service');
 const { HTTP_STATUS } = require('../constants');
 
-// Adaptation HTTP de l'inscription : lit la requête, appelle le service, répond.
+/** Adaptation HTTP de l'inscription : lit la requête, appelle le service, répond. */
 exports.register = async (req, res) => {
     const user = await authService.register(req.body);
 
