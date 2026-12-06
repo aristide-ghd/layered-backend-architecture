@@ -2,8 +2,8 @@
  * Point d'entrée de la couche helpers.
  */
 
-const authHelper = require('./auth.helper');
+const authRegisterHelper = require('./auth.register.helper');
 
 module.exports = {
-    ...authHelper,
+    ...authRegisterHelper,
 };

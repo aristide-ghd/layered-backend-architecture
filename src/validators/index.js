@@ -2,8 +2,8 @@
  * Point d'entrée de la couche validators.
  */
 
-const authValidator = require('./auth.validator');
+const authRegisterValidator = require('./auth.register.validator');
 
 module.exports = {
-    ...authValidator,
+    ...authRegisterValidator,
 };

@@ -1,4 +1,4 @@
-const authService = require('../services/auth.service');
+const authService = require('../services/auth.register.service');
 const { HTTP_STATUS } = require('../constants');
 
 /** Adaptation HTTP de l'inscription : lit la requête, appelle le service, répond. */
