@@ -3,13 +3,13 @@ const router = express.Router();
 
 const middlewares = require('../middlewares');
 const validators = require('../validators');
-const authController = require('../controllers/auth.controller');
+const controllers = require('../controllers');
 
 /** Déclare POST /auth/register et le branche sur le contrôleur auth. */
 router.post(
     '/register',
     middlewares.validate(validators.authRegisterSchema),
-    authController.register,
+    controllers.registerUser,
 );
 
 module.exports = router;

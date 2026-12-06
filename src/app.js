@@ -4,7 +4,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
 
-const config = require('./config/env');
+const config = require('./config');
 const routes = require('./routes');
 const errors = require('./errors');
 const { notFound, errorHandler } = require('./middlewares');
