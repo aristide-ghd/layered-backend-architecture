@@ -80,7 +80,7 @@ Crée un utilisateur (`User`) pour le personnel.
 | 400  | Validation échouée     | Corps invalide (champ manquant, email mal formé, mot de passe trop court) |
 | 409  | `EMAIL_ALREADY_EXISTS` | Email déjà utilisé                                                        |
 
-Détail des codes : [99-annexes.md](./99-annexes.md).
+Détail : [annexes du domaine](./99-annexes.md) · [référence des erreurs](../../reference/errors.md).
 
 ### Notes
 
@@ -108,7 +108,9 @@ route → validator → controller → service → helper → rule → repositor
 ## 🔗 Liens Utiles
 
 - [Index du domaine](../README.md)
+- [Guide du domaine](../GUIDE.md)
 - [Annexes du domaine](./99-annexes.md)
+- [Référence des erreurs](../../reference/errors.md)
 - [Index global](../../README.md)
 
 ---

@@ -18,11 +18,17 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 - 📐 [**ARCHITECTURE.md**](../src/ARCHITECTURE.md) - Architecture en couches (dépendances, barrels, conventions)
 - 📝 [**CHANGELOG.md**](./CHANGELOG.md) - Historique des versions
 
+### **Référence**
+
+- 📐 [**conventions.md**](./reference/conventions.md) - Base URL, headers, formats, codes HTTP
+- ⚠️ [**errors.md**](./reference/errors.md) - Enveloppe et codes d'erreur partagés
+
 ### **Domaines** (1 domaine)
 
 - 🔐 [**auth/**](./auth/README.md) - Inscription du personnel
+    - [**GUIDE.md**](./auth/GUIDE.md) - Démarrage et exemples
     - [**01-authentication.md**](./auth/api/01-authentication.md) - `POST /api/v1/auth/register` (1 endpoint)
-    - [**99-annexes.md**](./auth/api/99-annexes.md) - Codes HTTP, format d'erreurs, headers
+    - [**99-annexes.md**](./auth/api/99-annexes.md) - Erreurs propres au domaine
 
 ---
 
@@ -48,6 +54,8 @@ API de gestion de prêts de bibliothèque.
 ## 🔗 Liens Utiles
 
 - [Documentation Auth](./auth/README.md)
+- [Conventions](./reference/conventions.md)
+- [Erreurs partagées](./reference/errors.md)
 - [Architecture](../src/ARCHITECTURE.md)
 - [Changelog](./CHANGELOG.md)
 

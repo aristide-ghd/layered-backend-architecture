@@ -35,9 +35,11 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 **D. Documentation**
 
-- Index global et documentation par domaine (`docs/auth/`).
+- Index global, référence transverse (`docs/reference/`) et documentation par
+  domaine (`docs/auth/`).
 - Référence endpoint et annexes (`01-authentication.md`, `99-annexes.md`).
-- Protocole de mise à jour (`docs/internal/AI_UPDATE_PROTOCOL.md`).
+- Guide de démarrage (`GUIDE.md`) et protocole de mise à jour
+  (`docs/internal/AI_UPDATE_PROTOCOL.md`).
 
 ---
 
