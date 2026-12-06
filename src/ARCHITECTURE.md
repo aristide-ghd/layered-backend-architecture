@@ -18,7 +18,7 @@ Ce projet illustre une **architecture en couches** (*layered architecture*, auss
 | `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories`. Aucun accès à `req`/`res` ni à Prisma. |
 | `repositories/` | Accéder à la base de données. | Requêtes et mutations via Prisma. Aucune règle métier, aucune connaissance de HTTP. |
 | `rules/` | Vérifier une règle métier pure. | Fonctions qui examinent les données et lèvent une erreur typée si la règle échoue. Pas d'I/O. |
-| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`. |
+| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories` et `utils`. |
 | `builders/` | Assembler des données déjà déterminées. | Construire l'objet final (ex. payload Prisma). Ne choisit rien, ne lit rien, ne lève aucune erreur métier. |
 | `views/` | Définir les projections de lecture. | Objets `select` Prisma (`{ champ: true }`) décrivant les champs à renvoyer. Importés uniquement par les repositories, jamais par les couches métier. |
 | `utils/` | Fournir des fonctions techniques génériques. | Dates, formatage, manipulation pure. Indépendant du métier et de l'I/O. |
@@ -49,8 +49,9 @@ lib/prisma → PostgreSQL
 Règles :
 
 - `routes` et `controllers` appellent les `services`.
-- Un `service` peut appeler `rules`, `helpers`, `builders` et `repositories`.
-- Un `helper` peut appeler `rules`, `builders` et `repositories`.
+- Un `service` peut appeler `rules`, `helpers`, `builders`, `repositories` et `utils`.
+- Un `helper` peut appeler `rules`, `builders`, `repositories` et `utils`.
+- `utils` est une couche technique sans métier, utilisable par toute couche située au-dessus (jamais l'inverse).
 - Un `builder` n'appelle **personne**.
 - Une `rule` n'appelle **personne** (et n'a aucune I/O).
 - Un `repository` n'appelle **aucune couche métier** ; il peut déléguer à `integrations`.
@@ -99,6 +100,22 @@ réponse JSON { success: false, statusCode, message, data: null }
 | Vue | `<domaine>.view.js` | `user.view.js` |
 | Validator | `<domaine>.validator.js` | `loan.validator.js` |
 | Route | `<domaine>.routes.js` | `loan.routes.js` |
+
+### Barrels de couche
+
+Chaque couche (`repositories`, `rules`, `helpers`, `builders`, `utils`, `validators`, `views`) expose un `index.js` qui réexporte ses modules et sert de point d'entrée unique :
+
+```js
+// src/services/auth.service.js
+const repositories = require('../repositories');
+const helpers = require('../helpers');
+
+helpers.prepareRegistration(data).then((payload) => repositories.create(payload));
+```
+
+- Le barrel agrège ses modules par spread : `module.exports = { ...userRepository };`.
+- Une couche importe une autre couche via son barrel, jamais un fichier interne (`../repositories`, pas `../repositories/user.repository`).
+- Seul le barrel importe les fichiers de sa propre couche.
 
 ---
 
