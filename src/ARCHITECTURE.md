@@ -102,7 +102,7 @@ réponse JSON { success: false, statusCode, message, data: null }
 | Validator | `<domaine>.validator.js` | `auth.validator.js` |
 | Route | `<domaine>.routes.js` | `auth.routes.js` |
 
-> Un seul fichier par domaine et par couche : il regroupe toutes les fonctions du domaine pour cette couche (`auth.service.js` contiendra `register`, puis `login`, etc.). Seule exception : `rules/`, où une règle = un fichier. Comme les barrels agrègent plusieurs domaines par spread, les fonctions génériques sont qualifiées par domaine (`createUser`, `findUserByEmail`, `buildUserCreatePayload`) pour éviter les collisions.
+> Un seul fichier par domaine et par couche : il regroupe toutes les fonctions du domaine pour cette couche (`auth.service.js` contient `registerUser`, puis `login` à venir, etc.). Seule exception : `rules/`, où une règle = un fichier. Comme les barrels agrègent plusieurs domaines par spread, les fonctions génériques sont qualifiées par domaine (`createUser`, `findUserByEmail`, `buildUserCreatePayload`) pour éviter les collisions.
 
 ### Barrels de couche
 
