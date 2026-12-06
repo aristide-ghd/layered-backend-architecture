@@ -7,7 +7,7 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 ## [Unreleased]
 
-### À venir
+### 🗺️ À venir
 
 - Connexion (`POST /auth/login`), refresh et logout (JWT).
 - Vérification d'email par code (envoi et renvoi).
@@ -16,7 +16,7 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 ## [0.1.0] - 2026-12-06
 
-### Ajouté
+### ✨ Ajouté
 
 - Socle d'architecture en couches (routes, middlewares, controllers, services,
   repositories, rules, helpers, builders, validators, views).
@@ -31,7 +31,7 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 - Documentation API organisée par domaine dans `docs/` (index, `auth/`,
   changelog).
 
-### Modifié
+### 🔧 Modifié
 
 - Un fichier par domaine et par couche (`auth.service.js`, `user.builder.js`, …).
 - Les projections de lecture (`views`) sont passées en paramètre aux repositories.
