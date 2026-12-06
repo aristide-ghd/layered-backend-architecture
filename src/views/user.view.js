@@ -1,9 +1,4 @@
-/**
- * Projections de lecture du modèle User.
- *
- * Objets descriptifs passés au `select` Prisma. Importés uniquement par les
- * repositories : aucune logique, aucune I/O, aucune connaissance de HTTP.
- */
+// Projection publique du modèle User (champs renvoyés dans les réponses).
 exports.USER_PUBLIC_VIEW = {
     id: true,
     name: true,
