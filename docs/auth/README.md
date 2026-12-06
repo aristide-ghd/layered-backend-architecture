@@ -8,13 +8,19 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 ### **Guides**
 
+- 🚀 [**GUIDE.md**](./GUIDE.md) - Démarrage, exemples curl, tests
 - 📐 [**ARCHITECTURE.md**](../../src/ARCHITECTURE.md) - Architecture en couches
 - 📝 [**CHANGELOG.md**](../CHANGELOG.md) - Historique global des versions
 
 ### **API**
 
 - 🔐 [**01-authentication.md**](./api/01-authentication.md) - Inscription (`POST /api/v1/auth/register`, 1 endpoint)
-- 📚 [**99-annexes.md**](./api/99-annexes.md) - Codes HTTP, format d'erreurs, headers
+- 📚 [**99-annexes.md**](./api/99-annexes.md) - Erreurs propres au domaine
+
+### **Référence**
+
+- 📐 [**Conventions**](../reference/conventions.md) - Base URL, headers, formats
+- ⚠️ [**Erreurs partagées**](../reference/errors.md) - Enveloppe et codes communs
 
 ---
 
@@ -37,8 +43,11 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 ## 🔗 Liens Utiles
 
 - [Index global](../README.md)
+- [Guide du domaine](./GUIDE.md)
 - [Documentation de l'endpoint](./api/01-authentication.md)
 - [Annexes du domaine](./api/99-annexes.md)
+- [Conventions](../reference/conventions.md)
+- [Erreurs partagées](../reference/errors.md)
 
 ---
 
