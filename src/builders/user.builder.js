@@ -1,5 +1,5 @@
 /** Assemble le payload de création d'un utilisateur. */
-exports.build = ({
+exports.buildUserCreatePayload = ({
     name,
     email,
     passwordHash
