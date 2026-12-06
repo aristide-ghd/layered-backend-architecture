@@ -13,4 +13,4 @@ const router = express.Router();
 
 router.post('/register', validate(authValidator.register), authController.register);
 
-module.exports = router;
+exports.router = router;

@@ -1,6 +1,6 @@
 const userRepository = require('../repositories/user.repository');
 const passwordUtil = require('../utils/password.util');
-const assertEmailAvailable = require('../rules/auth.emailAvailable.rule');
+const { assertEmailAvailable } = require('../rules/auth.emailAvailable.rule');
 const userPayloadBuilder = require('../builders/user.payload.builder');
 
 /**
