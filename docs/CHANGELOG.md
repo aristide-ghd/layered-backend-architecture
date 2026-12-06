@@ -1,38 +1,54 @@
-# Changelog
+# 📝 Changelog — API Bibliothèque
 
-Toutes les évolutions notables de ce projet sont documentées ici.
+**Date** : 6 décembre 2026
+
+Toutes les évolutions notables du projet sont documentées ici.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et
 versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
-## [Unreleased]
+---
 
-### 🗺️ À venir
+## Derniers ajouts (Décembre 2026)
+
+### ✅ Inscription du personnel (v0.1.0)
+
+**A. Endpoint**
+
+- `POST /api/v1/auth/register` — création d'un compte `User`.
+- Validation Joi : `name` (2–100), `email` (normalisé), `password` (min 8).
+- Réponse `201` avec projection publique (sans `passwordHash`).
+
+**B. Sécurité**
+
+- Hash **argon2** (`password.util.js`).
+- Unicité de l'email (contrainte `@unique` + règle applicative).
+- Rôle `LIBRARIAN` par défaut.
+
+**C. Architecture**
+
+- Socle en couches : routes, middlewares, controllers, services, repositories,
+  rules, helpers, builders, validators, views.
+- Barrels par couche ; imports via les barrels.
+- Configuration validée avec Joi ; gestion centralisée des erreurs.
+- Prettier pour le formatage.
+
+**D. Documentation**
+
+- Index global et documentation par domaine (`docs/auth/`).
+- Référence endpoint et annexes (`01-authentication.md`, `99-annexes.md`).
+- Protocole de mise à jour (`docs/internal/AI_UPDATE_PROTOCOL.md`).
+
+---
+
+## 🗺️ À venir
 
 - Connexion (`POST /auth/login`), refresh et logout (JWT).
-- Vérification d'email par code (envoi et renvoi).
+- Vérification d'email par code.
 - CRUD livres et membres.
-- Prêts : emprunt, retour, gestion des retards et amendes.
+- Prêts : emprunt, retour, retards et amendes.
 
-## [0.1.0] - 2026-12-06
+---
 
-### ✨ Ajouté
-
-- Socle d'architecture en couches (routes, middlewares, controllers, services,
-  repositories, rules, helpers, builders, validators, views).
-- Gestion centralisée de la configuration (validation Joi) et des erreurs.
-- Schéma Prisma du domaine bibliothèque (`User`, `Member`, `Book`, `Loan`) et
-  migrations initiales.
-- Inscription : `POST /api/v1/auth/register`
-    - validation Joi, unicité de l'email, hash argon2,
-    - projection publique des données (sans `passwordHash`).
-- Barrels par couche et documentation de l'architecture.
-- Prettier pour le formatage du code.
-- Documentation API organisée par domaine dans `docs/` (index, `auth/`,
-  changelog).
-
-### 🔧 Modifié
-
-- Un fichier par domaine et par couche (`auth.service.js`, `user.builder.js`, …).
-- Les projections de lecture (`views`) sont passées en paramètre aux repositories.
-- Les routeurs sont exportés via `module.exports = router`.
+**Dernière mise à jour** : 6 décembre 2026
+**Version** : 0.1.0
