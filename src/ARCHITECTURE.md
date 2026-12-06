@@ -20,6 +20,7 @@ Ce projet illustre une **architecture en couches** (*layered architecture*, auss
 | `rules/` | Vérifier une règle métier pure. | Fonctions qui examinent les données et lèvent une erreur typée si la règle échoue. Pas d'I/O. |
 | `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`. |
 | `builders/` | Assembler des données déjà déterminées. | Construire l'objet final (ex. payload Prisma). Ne choisit rien, ne lit rien, ne lève aucune erreur métier. |
+| `views/` | Définir les projections de lecture. | Objets `select` Prisma (`{ champ: true }`) décrivant les champs à renvoyer. Importés uniquement par les repositories, jamais par les couches métier. |
 | `utils/` | Fournir des fonctions techniques génériques. | Dates, formatage, manipulation pure. Indépendant du métier et de l'I/O. |
 | `errors/` | Définir les erreurs applicatives. | `AppError`, codes stables, fabriques par domaine. |
 | `integrations/` | Encapsuler un système externe. | Email, paiement, stockage… Appelés derrière un repository. |
@@ -53,6 +54,7 @@ Règles :
 - Un `builder` n'appelle **personne**.
 - Une `rule` n'appelle **personne** (et n'a aucune I/O).
 - Un `repository` n'appelle **aucune couche métier** ; il peut déléguer à `integrations`.
+- Une `view` n'est qu'un descripteur de projection (`select`) importé par les `repositories` ; aucune couche métier ne l'importe.
 - Seul un `repository` importe `lib/prisma`. Aucune autre couche ne connaît Prisma.
 
 ---
@@ -94,6 +96,7 @@ réponse JSON { success: false, statusCode, message, data: null }
 | Repository | `<domaine>.repository.js` | `loan.repository.js` |
 | Rule | `<domaine>.<règle>.rule.js` | `loan.borrowLimit.rule.js` |
 | Builder | `<domaine>.<objet>.builder.js` | `loan.payload.builder.js` |
+| Vue | `<domaine>.view.js` | `user.view.js` |
 | Validator | `<domaine>.validator.js` | `loan.validator.js` |
 | Route | `<domaine>.routes.js` | `loan.routes.js` |
 

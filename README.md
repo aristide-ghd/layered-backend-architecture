@@ -81,6 +81,7 @@ lib/prisma → PostgreSQL
 | `rules/` | Vérifier une règle métier et lever une erreur typée. |
 | `helpers/` | Porter un traitement métier réutilisable et conditionnel. |
 | `builders/` | Assembler un objet prêt à persister. |
+| `views/` | Définir les projections de lecture (`select`) utilisées par les repositories. |
 | `utils/` | Fonctions techniques génériques. |
 | `errors/` | `AppError`, codes et fabriques d'erreurs. |
 | `integrations/` | Adaptateurs vers des systèmes externes. |
@@ -110,6 +111,7 @@ Détail complet des frontières et du sens des dépendances :
 │   ├── rules/             # (à implémenter)
 │   ├── helpers/           # (à implémenter)
 │   ├── builders/          # (à implémenter)
+│   ├── views/             # projections de lecture (select)
 │   ├── validators/        # (à implémenter)
 │   ├── integrations/      # (à implémenter)
 │   └── utils/
