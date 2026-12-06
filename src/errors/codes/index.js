@@ -3,7 +3,9 @@
  */
 
 const commonErrorCodes = require('./common.error.codes');
+const authErrorCodes = require('./auth.error.codes');
 
 module.exports = {
     ...commonErrorCodes,
+    ...authErrorCodes,
 };
