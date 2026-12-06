@@ -1,8 +1,10 @@
-# Domaine — Auth
+# 🔐 Domaine — Auth
 
 Inscription et authentification du personnel de la bibliothèque (modèle `User`).
 
-## Endpoint
+---
+
+## 📌 Endpoint
 
 | Méthode | Chemin                  | Description                   |
 | ------- | ----------------------- | ----------------------------- |
@@ -10,7 +12,9 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 > La connexion et la gestion de session ne sont pas encore implémentées.
 
-## POST /api/v1/auth/register
+---
+
+## 📥 POST /api/v1/auth/register
 
 ### Corps
 
@@ -28,7 +32,7 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 }
 ```
 
-### Réponse `201`
+### ✅ Réponse `201`
 
 ```json
 {
@@ -46,16 +50,18 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 }
 ```
 
-### Erreurs
+### ❌ Erreurs
 
 | HTTP  | Code                   | Cas                 |
 | ----- | ---------------------- | ------------------- |
 | `400` | `VALIDATION_ERROR`     | Corps invalide.     |
 | `409` | `EMAIL_ALREADY_EXISTS` | Email déjà utilisé. |
 
-Détail : [errors.md](errors.md).
+Détail : [errors.md](./errors.md).
 
-## Traitement
+---
+
+## 🔄 Traitement
 
 ```text
 route → validator → controller → service → helper → rule → repository → Prisma
@@ -68,9 +74,15 @@ route → validator → controller → service → helper → rule → repositor
 5. **rule** lève `EMAIL_ALREADY_EXISTS` si l'email est pris.
 6. **repository** crée l'utilisateur via Prisma avec la projection publique.
 
-## Règles et sécurité
+---
+
+## 🛡️ Règles et sécurité
 
 - Mot de passe haché avec **argon2** (`passwordHash`), jamais renvoyé.
 - Rôle `LIBRARIAN` par défaut, non modifiable à l'inscription.
 - Email unique : contrainte `@unique` + règle applicative.
 - Réponse basée sur `USER_PUBLIC_VIEW` (sans `passwordHash`).
+
+---
+
+**[← Retour à l'index](../README.md)** · **Dernière mise à jour** : 6 décembre 2026

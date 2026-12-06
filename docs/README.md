@@ -1,31 +1,71 @@
-# Documentation — API Bibliothèque
+<!--
+  [CONVENTION DOCUMENTATION]
+  Un dossier par domaine sous docs/. Documenter uniquement l'API implémentée.
+  Enveloppe et codes partagés dans ce README ; codes du domaine dans <domaine>/errors.md.
+-->
 
-Documentation de l'API de gestion de prêts de bibliothèque
-(Node.js / Express, architecture en couches).
+# 📚 Documentation — API Bibliothèque
 
-## Sommaire
+Bienvenue dans la documentation du projet **layered-backend-architecture**.
 
-| Document                               | Contenu                                 |
-| -------------------------------------- | --------------------------------------- |
-| [Domaine auth](auth/README.md)         | Inscription, validation, sécurité.      |
-| [Erreurs auth](auth/errors.md)         | Codes d'erreur propres au domaine auth. |
-| [Changelog](CHANGELOG.md)              | Historique des versions.                |
-| [Architecture](../src/ARCHITECTURE.md) | Couches et sens des dépendances.        |
+---
 
-Chaque domaine implémenté possède son dossier (`auth/`, puis `books/`,
-`members/`, `loans/`) avec ses propres fichiers. Les domaines non implémentés ne
-sont pas documentés.
+## 🎯 Vue d'ensemble
 
-## Vue d'ensemble
+API de gestion de prêts de bibliothèque construite avec Node.js / Express et une
+architecture en couches.
+
+- **🌐 API** : `/api/v1`, réponses JSON, identifiants UUID.
+- **🔐 Authentification** : inscription du personnel (session JWT à venir).
+- **📦 Domaines** : `auth` (implémenté), `books`, `members`, `loans` (à venir).
+
+> **Règle de documentation** : chaque domaine possède son dossier sous `docs/`
+> et ne documente que son API et ses erreurs propres. Les conventions communes
+> (enveloppe de réponse, codes partagés) restent dans ce README.
+
+---
+
+## 📖 Documentation par domaine
+
+### 🔐 [Auth](./auth/README.md)
+
+Inscription du personnel de la bibliothèque.
+
+**Endpoint** : `POST /api/v1/auth/register`
+
+**Sections** :
+
+- [Inscription](./auth/README.md)
+- [Erreurs du domaine](./auth/errors.md)
+
+**[→ Accéder à la documentation Auth](./auth/README.md)**
+
+---
+
+## 📂 Structure de la documentation
+
+```text
+docs/
+├── README.md          ← Vous êtes ici
+├── CHANGELOG.md       (Historique des versions)
+└── auth/
+    ├── README.md      (Inscription, règles, sécurité)
+    └── errors.md      (Codes d'erreur du domaine)
+```
+
+> Les dossiers `books/`, `members/` et `loans/` seront ajoutés avec leurs
+> fonctionnalités.
+
+---
+
+## 📐 Conventions
 
 - **Base URL** : `http://localhost:3000`
 - **Préfixe API** : `/api/v1`
 - **Health check** : `GET /` → `API is running`
 - **Format** : JSON (UTF-8), `camelCase`, dates ISO 8601, identifiants UUID.
 
-## Réponses
-
-### Succès
+### ✅ Succès
 
 ```json
 {
@@ -36,7 +76,7 @@ sont pas documentés.
 }
 ```
 
-### Erreur
+### ❌ Erreur
 
 ```json
 {
@@ -50,7 +90,9 @@ sont pas documentés.
 > En développement (`NODE_ENV=development`), une clé `debug` est ajoutée :
 > `{ code, timestamp, path, stack }`.
 
-## Erreurs partagées
+---
+
+## 🧾 Erreurs partagées
 
 | Code                      | HTTP  | Description                  |
 | ------------------------- | ----- | ---------------------------- |
@@ -65,13 +107,17 @@ sont pas documentés.
 
 Les codes propres à un domaine sont documentés dans `<domaine>/errors.md`.
 
-## Utilisateurs
+---
+
+## 👥 Utilisateurs
 
 L'API est destinée au **personnel** de la bibliothèque (modèle `User`, rôles
 `ADMIN` / `LIBRARIAN`). Les membres (modèle `Member`) sont des données gérées,
 pas des comptes connectés.
 
-## Démarrage rapide
+---
+
+## 🚀 Démarrage rapide
 
 ```bash
 cp .env.example .env      # DATABASE_URL + JWT_SECRET (>= 32 caractères)
@@ -81,7 +127,17 @@ npm run db:migrate
 npm run dev               # http://localhost:3000
 ```
 
-## Statut
+---
+
+## 📈 Statistiques
+
+- **1 endpoint** documenté (inscription)
+- **1 domaine** actif (`auth`)
+- **Version** : 0.1.0 (inscription — 6 décembre 2026)
+
+---
+
+## 📋 Statut
 
 | Fonctionnalité                                   | État       |
 | ------------------------------------------------ | ---------- |
@@ -90,4 +146,8 @@ npm run dev               # http://localhost:3000
 | Connexion, session, vérification d'email         | À venir    |
 | CRUD livres, membres, prêts                      | À venir    |
 
-La feuille de route est tenue dans le [changelog](CHANGELOG.md).
+La feuille de route est tenue dans le [CHANGELOG](./CHANGELOG.md).
+
+---
+
+**Dernière mise à jour** : 6 décembre 2026
