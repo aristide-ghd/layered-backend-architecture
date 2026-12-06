@@ -15,11 +15,12 @@ Ce projet illustre une **architecture en couches** (*layered architecture*, auss
 | `middlewares/` | Traiter une préoccupation transversale du cycle HTTP. | Auth, validation, rate-limit, 404, gestion des erreurs. Un middleware = une tâche. |
 | `validators/` | Vérifier la **forme** des entrées HTTP. | Schémas Joi pour body/params/query. Pas de règle métier, pas de BDD. |
 | `controllers/` | Adapter HTTP ↔ cas d'usage. | Lire `req`, appeler un service, écrire `res`. Pas de logique métier, pas de BDD. |
-| `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories`. Aucun accès à `req`/`res` ni à Prisma. |
+| `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories` et `views`. Aucun accès à `req`/`res` ni à Prisma. |
 | `repositories/` | Accéder à la base de données. | Requêtes et mutations via Prisma. Aucune règle métier, aucune connaissance de HTTP. |
 | `rules/` | Vérifier une règle métier pure. | Fonctions qui examinent les données et lèvent une erreur typée si la règle échoue. Pas d'I/O. |
-| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`. |
+| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`, `utils` et `views`. |
 | `builders/` | Assembler des données déjà déterminées. | Construire l'objet final (ex. payload Prisma). Ne choisit rien, ne lit rien, ne lève aucune erreur métier. |
+| `views/` | Définir les projections de lecture. | Objets `select` Prisma (`{ champ: true }`) décrivant les champs à renvoyer. Passés en argument aux repositories par la couche appelante. |
 | `utils/` | Fournir des fonctions techniques génériques. | Dates, formatage, manipulation pure. Indépendant du métier et de l'I/O. |
 | `errors/` | Définir les erreurs applicatives. | `AppError`, codes stables, fabriques par domaine. |
 | `integrations/` | Encapsuler un système externe. | Email, paiement, stockage… Appelés derrière un repository. |
@@ -48,11 +49,13 @@ lib/prisma → PostgreSQL
 Règles :
 
 - `routes` et `controllers` appellent les `services`.
-- Un `service` peut appeler `rules`, `helpers`, `builders` et `repositories`.
-- Un `helper` peut appeler `rules`, `builders` et `repositories`.
+- Un `service` peut appeler `rules`, `helpers`, `builders`, `repositories`, `utils` et `views`.
+- Un `helper` peut appeler `rules`, `builders`, `repositories`, `utils` et `views`.
+- `utils` est une couche technique sans métier, utilisable par toute couche située au-dessus (jamais l'inverse).
 - Un `builder` n'appelle **personne**.
 - Une `rule` n'appelle **personne** (et n'a aucune I/O).
 - Un `repository` n'appelle **aucune couche métier** ; il peut déléguer à `integrations`.
+- Une `view` est un descripteur de projection (`select`) passé en argument aux `repositories` ; la couche appelante (`service`/`helper`) choisit la projection à appliquer.
 - Seul un `repository` importe `lib/prisma`. Aucune autre couche ne connaît Prisma.
 
 ---
@@ -88,14 +91,38 @@ réponse JSON { success: false, statusCode, message, data: null }
 
 | Élément | Convention | Exemple |
 | --- | --- | --- |
-| Fichier de couche | `<domaine>.<couche>.js` | `loan.service.js`, `book.repository.js` |
-| Contrôleur | `<domaine>.controller.js` | `loan.controller.js` |
-| Service | `<domaine>.service.js` | `loan.service.js` |
-| Repository | `<domaine>.repository.js` | `loan.repository.js` |
-| Rule | `<domaine>.<règle>.rule.js` | `loan.borrowLimit.rule.js` |
-| Builder | `<domaine>.<objet>.builder.js` | `loan.payload.builder.js` |
-| Validator | `<domaine>.validator.js` | `loan.validator.js` |
-| Route | `<domaine>.routes.js` | `loan.routes.js` |
+| Fichier de couche | `<domaine>.<couche>.js` | `auth.service.js`, `user.repository.js` |
+| Contrôleur | `<domaine>.controller.js` | `auth.controller.js` |
+| Service | `<domaine>.service.js` | `auth.service.js` |
+| Repository | `<domaine>.repository.js` | `user.repository.js` |
+| Rule | `<domaine>.<règle>.rule.js` | `auth.emailAvailable.rule.js` |
+| Helper | `<domaine>.helper.js` | `auth.helper.js` |
+| Builder | `<domaine>.builder.js` | `user.builder.js` |
+| Vue | `<domaine>.view.js` | `user.view.js` |
+| Validator | `<domaine>.validator.js` | `auth.validator.js` |
+| Route | `<domaine>.routes.js` | `auth.routes.js` |
+
+> Un seul fichier par domaine et par couche : il regroupe toutes les fonctions du domaine pour cette couche (`auth.service.js` contient `registerUser`, puis `login` à venir, etc.). Seule exception : `rules/`, où une règle = un fichier. Comme les barrels agrègent plusieurs domaines par spread, les fonctions génériques sont qualifiées par domaine (`createUser`, `findUserByEmail`, `buildUserCreatePayload`) pour éviter les collisions.
+
+### Barrels de couche
+
+Chaque couche (`config`, `controllers`, `services`, `repositories`, `rules`, `helpers`, `builders`, `utils`, `validators`, `views`) expose un `index.js` qui réexporte ses modules et sert de point d'entrée unique :
+
+```js
+// src/services/auth.service.js
+const repositories = require('../repositories');
+const helpers = require('../helpers');
+const views = require('../views');
+
+exports.registerUser = async (data) => {
+    const payload = await helpers.prepareRegistration(data);
+    return repositories.createUser(payload, views.USER_PUBLIC_VIEW);
+};
+```
+
+- Le barrel agrège ses modules par spread : `module.exports = { ...userRepository };`.
+- Une couche importe une autre couche via son barrel, jamais un fichier interne (`../repositories`, pas `../repositories/user.repository`).
+- En principe, seul le barrel importe les fichiers de sa propre couche. Exception : un module interne peut importer un autre module de sa couche directement si passer par le barrel créerait un cycle (ex. `errorHandler` → `errorNormalizer`).
 
 ---
 

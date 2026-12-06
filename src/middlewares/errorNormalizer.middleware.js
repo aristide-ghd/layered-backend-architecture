@@ -15,7 +15,7 @@ exports.normalizeError = (err) => {
     if (err.code === 'P2002') {
         const field = err.meta?.target?.[0] || 'champ';
         return errors.resourceAlreadyExistsError(
-            `La valeur du champ "${field}" existe déjà.`
+            `La valeur du champ "${field}" existe déjà.`,
         );
     }
 

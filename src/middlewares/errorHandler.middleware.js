@@ -1,4 +1,4 @@
-const config = require('../config/env');
+const config = require('../config');
 const { normalizeError } = require('./errorNormalizer.middleware');
 const errors = require('../errors');
 
