@@ -1,16 +1,6 @@
 const errors = require('../errors');
 
-/**
- * Middleware de validation Joi.
- *
- * Valide et transforme `req[source]` (body, params ou query) selon le schéma
- * fourni. En cas d'échec, l'erreur est confiée au middleware de gestion des
- * erreurs via `next` : ce middleware ne construit pas la réponse lui-même.
- *
- * @param {import('joi').Schema} schema - Schéma de validation
- * @param {'body'|'params'|'query'} source - Partie de la requête à valider
- * @returns {Function} Middleware Express
- */
+// Valide req[source] selon un schéma Joi et transmet toute erreur via next.
 module.exports = (schema, source = 'body') => (req, res, next) => {
     const { error, value } = schema.validate(req[source], {
         convert: true,
