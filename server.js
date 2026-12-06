@@ -1,7 +1,7 @@
 const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
 
-const config = require('./src/config/env');
+const config = require('./src/config');
 const app = require('./src/app');
 
 app.listen(config.port, () => {

@@ -1,9 +1,9 @@
-const authService = require('../services/auth.service');
+const services = require('../services');
 const { HTTP_STATUS } = require('../constants');
 
 /** Adaptation HTTP de l'inscription : lit la requête, appelle le service, répond. */
-exports.register = async (req, res) => {
-    const user = await authService.register(req.body);
+exports.registerUser = async (req, res) => {
+    const user = await services.registerUser(req.body);
 
     return res.status(HTTP_STATUS.CREATED).json({
         success: true,

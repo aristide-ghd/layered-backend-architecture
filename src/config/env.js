@@ -8,7 +8,7 @@ require('dotenv').config();
  * format avec Joi. L'application ne démarre pas si la configuration est invalide.
  *
  * Usage :
- *   const config = require('../config/env');
+ *   const config = require('../config');
  *   jwt.sign(payload, config.jwt.secret);
  */
 const envSchema = Joi.object({

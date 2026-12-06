@@ -106,19 +106,23 @@ réponse JSON { success: false, statusCode, message, data: null }
 
 ### Barrels de couche
 
-Chaque couche (`repositories`, `rules`, `helpers`, `builders`, `utils`, `validators`, `views`) expose un `index.js` qui réexporte ses modules et sert de point d'entrée unique :
+Chaque couche (`config`, `controllers`, `services`, `repositories`, `rules`, `helpers`, `builders`, `utils`, `validators`, `views`) expose un `index.js` qui réexporte ses modules et sert de point d'entrée unique :
 
 ```js
 // src/services/auth.service.js
 const repositories = require('../repositories');
 const helpers = require('../helpers');
+const views = require('../views');
 
-helpers.prepareRegistration(data).then((payload) => repositories.createUser(payload));
+exports.registerUser = async (data) => {
+    const payload = await helpers.prepareRegistration(data);
+    return repositories.createUser(payload, views.USER_PUBLIC_VIEW);
+};
 ```
 
 - Le barrel agrège ses modules par spread : `module.exports = { ...userRepository };`.
 - Une couche importe une autre couche via son barrel, jamais un fichier interne (`../repositories`, pas `../repositories/user.repository`).
-- Seul le barrel importe les fichiers de sa propre couche.
+- En principe, seul le barrel importe les fichiers de sa propre couche. Exception : un module interne peut importer un autre module de sa couche directement si passer par le barrel créerait un cycle (ex. `errorHandler` → `errorNormalizer`).
 
 ---
 
