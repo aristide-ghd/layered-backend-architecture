@@ -15,12 +15,12 @@ Ce projet illustre une **architecture en couches** (*layered architecture*, auss
 | `middlewares/` | Traiter une préoccupation transversale du cycle HTTP. | Auth, validation, rate-limit, 404, gestion des erreurs. Un middleware = une tâche. |
 | `validators/` | Vérifier la **forme** des entrées HTTP. | Schémas Joi pour body/params/query. Pas de règle métier, pas de BDD. |
 | `controllers/` | Adapter HTTP ↔ cas d'usage. | Lire `req`, appeler un service, écrire `res`. Pas de logique métier, pas de BDD. |
-| `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories`. Aucun accès à `req`/`res` ni à Prisma. |
+| `services/` | Orchestrer un cas d'usage. | Enchaîner `rules`, `helpers`, `builders`, `repositories` et `views`. Aucun accès à `req`/`res` ni à Prisma. |
 | `repositories/` | Accéder à la base de données. | Requêtes et mutations via Prisma. Aucune règle métier, aucune connaissance de HTTP. |
 | `rules/` | Vérifier une règle métier pure. | Fonctions qui examinent les données et lèvent une erreur typée si la règle échoue. Pas d'I/O. |
-| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories` et `utils`. |
+| `helpers/` | Porter une opération métier réutilisable. | Calculs, normalisation, sélection de données, logique conditionnelle métier. Peut appeler `rules`, `builders`, `repositories`, `utils` et `views`. |
 | `builders/` | Assembler des données déjà déterminées. | Construire l'objet final (ex. payload Prisma). Ne choisit rien, ne lit rien, ne lève aucune erreur métier. |
-| `views/` | Définir les projections de lecture. | Objets `select` Prisma (`{ champ: true }`) décrivant les champs à renvoyer. Importés uniquement par les repositories, jamais par les couches métier. |
+| `views/` | Définir les projections de lecture. | Objets `select` Prisma (`{ champ: true }`) décrivant les champs à renvoyer. Passés en argument aux repositories par la couche appelante. |
 | `utils/` | Fournir des fonctions techniques génériques. | Dates, formatage, manipulation pure. Indépendant du métier et de l'I/O. |
 | `errors/` | Définir les erreurs applicatives. | `AppError`, codes stables, fabriques par domaine. |
 | `integrations/` | Encapsuler un système externe. | Email, paiement, stockage… Appelés derrière un repository. |
@@ -49,13 +49,13 @@ lib/prisma → PostgreSQL
 Règles :
 
 - `routes` et `controllers` appellent les `services`.
-- Un `service` peut appeler `rules`, `helpers`, `builders`, `repositories` et `utils`.
-- Un `helper` peut appeler `rules`, `builders`, `repositories` et `utils`.
+- Un `service` peut appeler `rules`, `helpers`, `builders`, `repositories`, `utils` et `views`.
+- Un `helper` peut appeler `rules`, `builders`, `repositories`, `utils` et `views`.
 - `utils` est une couche technique sans métier, utilisable par toute couche située au-dessus (jamais l'inverse).
 - Un `builder` n'appelle **personne**.
 - Une `rule` n'appelle **personne** (et n'a aucune I/O).
 - Un `repository` n'appelle **aucune couche métier** ; il peut déléguer à `integrations`.
-- Une `view` n'est qu'un descripteur de projection (`select`) importé par les `repositories` ; aucune couche métier ne l'importe.
+- Une `view` est un descripteur de projection (`select`) passé en argument aux `repositories` ; la couche appelante (`service`/`helper`) choisit la projection à appliquer.
 - Seul un `repository` importe `lib/prisma`. Aucune autre couche ne connaît Prisma.
 
 ---
