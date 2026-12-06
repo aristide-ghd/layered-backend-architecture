@@ -25,10 +25,10 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 
 ### **Domaines** (1 domaine)
 
-- 🔐 [**auth/**](./auth/README.md) - Inscription du personnel
-    - [**GUIDE.md**](./auth/GUIDE.md) - Démarrage et exemples
-    - [**01-authentication.md**](./auth/api/01-authentication.md) - `POST /api/v1/auth/register` (1 endpoint)
-    - [**99-annexes.md**](./auth/api/99-annexes.md) - Erreurs propres au domaine
+- 🔐 [**auth/**](./domains/auth/README.md) - Inscription du personnel
+    - [**GUIDE.md**](./domains/auth/GUIDE.md) - Démarrage et exemples
+    - [**01-authentication.md**](./domains/auth/api/01-authentication.md) - `POST /api/v1/auth/register` (1 endpoint)
+    - [**99-annexes.md**](./domains/auth/api/99-annexes.md) - Erreurs propres au domaine
 
 ---
 
@@ -53,7 +53,7 @@ API de gestion de prêts de bibliothèque.
 
 ## 🔗 Liens Utiles
 
-- [Documentation Auth](./auth/README.md)
+- [Documentation Auth](./domains/auth/README.md)
 - [Conventions](./reference/conventions.md)
 - [Erreurs partagées](./reference/errors.md)
 - [Architecture](../src/ARCHITECTURE.md)
