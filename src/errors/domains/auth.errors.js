@@ -7,5 +7,5 @@ const { HTTP_STATUS } = require('../../constants');
  */
 exports.emailAlreadyExistsError = (
     message = 'Cette adresse email est déjà utilisée.',
-    errorCode = ERROR_CODES.EMAIL_ALREADY_EXISTS
+    errorCode = ERROR_CODES.EMAIL_ALREADY_EXISTS,
 ) => createError(message, HTTP_STATUS.CONFLICT, errorCode);

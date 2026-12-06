@@ -7,7 +7,7 @@ const { HTTP_STATUS } = require('../../constants');
  */
 exports.validationError = (
     message = 'Erreur de validation.',
-    errorCode = ERROR_CODES.VALIDATION_ERROR
+    errorCode = ERROR_CODES.VALIDATION_ERROR,
 ) => createError(message, HTTP_STATUS.BAD_REQUEST, errorCode);
 
 /**
@@ -16,7 +16,7 @@ exports.validationError = (
 exports.invalidFormatError = (
     field,
     message = `Valeur invalide pour le champ "${field}".`,
-    errorCode = ERROR_CODES.INVALID_FORMAT
+    errorCode = ERROR_CODES.INVALID_FORMAT,
 ) => createError(message, HTTP_STATUS.BAD_REQUEST, errorCode);
 
 /**
@@ -24,7 +24,7 @@ exports.invalidFormatError = (
  */
 exports.unauthorizedError = (
     message = "Vous n'êtes pas autorisé à accéder à cette ressource.",
-    errorCode = ERROR_CODES.UNAUTHORIZED
+    errorCode = ERROR_CODES.UNAUTHORIZED,
 ) => createError(message, HTTP_STATUS.UNAUTHORIZED, errorCode);
 
 /**
@@ -32,7 +32,7 @@ exports.unauthorizedError = (
  */
 exports.forbiddenError = (
     message = "L'accès à cette ressource est interdit.",
-    errorCode = ERROR_CODES.FORBIDDEN
+    errorCode = ERROR_CODES.FORBIDDEN,
 ) => createError(message, HTTP_STATUS.FORBIDDEN, errorCode);
 
 /**
@@ -40,7 +40,7 @@ exports.forbiddenError = (
  */
 exports.resourceNotFoundError = (
     message = 'Ressource introuvable.',
-    errorCode = ERROR_CODES.RESOURCE_NOT_FOUND
+    errorCode = ERROR_CODES.RESOURCE_NOT_FOUND,
 ) => createError(message, HTTP_STATUS.NOT_FOUND, errorCode);
 
 /**
@@ -48,7 +48,7 @@ exports.resourceNotFoundError = (
  */
 exports.resourceAlreadyExistsError = (
     message = 'La ressource existe déjà.',
-    errorCode = ERROR_CODES.RESOURCE_ALREADY_EXISTS
+    errorCode = ERROR_CODES.RESOURCE_ALREADY_EXISTS,
 ) => createError(message, HTTP_STATUS.CONFLICT, errorCode);
 
 /**
@@ -56,5 +56,5 @@ exports.resourceAlreadyExistsError = (
  */
 exports.serverError = (
     message = 'Erreur serveur interne.',
-    errorCode = ERROR_CODES.SERVER_ERROR
+    errorCode = ERROR_CODES.SERVER_ERROR,
 ) => createError(message, HTTP_STATUS.SERVER_ERROR, errorCode);
