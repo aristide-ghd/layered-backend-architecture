@@ -1,13 +1,6 @@
 const AppError = require('./appError.error');
 
-/**
- * Fabrique une erreur applicative.
- *
- * @param {string} message - Message destiné au client
- * @param {number} statusCode - Code HTTP (400, 401, 404…)
- * @param {string} errorCode - Code métier stable (ex: 'USER_NOT_FOUND')
- * @returns {AppError}
- */
+// Fabrique une erreur applicative à partir d'un message, d'un statut HTTP et d'un code métier.
 exports.createError = (message, statusCode, errorCode) => new AppError(
     message,
     statusCode,
