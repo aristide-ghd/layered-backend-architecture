@@ -126,6 +126,27 @@ exports.registerUser = async (data) => {
 
 ---
 
+## Convention de documentation du code (JSDoc)
+
+Chaque fonction exportée porte un court commentaire JSDoc décrivant **ce qu'elle
+fait** (son intention), pas sa signature.
+
+- **Une description uniquement** : pas de `@param`, pas de `@returns`, pas de
+  types. La signature et les types sont déjà portés par le code.
+- Une ou deux phrases en français, à l'infinitif ou au présent, centrées sur la
+  responsabilité de la fonction.
+- Le JSDoc ne duplique pas la logique : il ne détaille pas les étapes internes.
+
+```js
+/**
+ * Crée un utilisateur, avec la projection fournie.
+ */
+exports.createUser = (data, views) =>
+    prisma.user.create({ data, select: views });
+```
+
+---
+
 ## Critère de décision
 
 Avant d'ajouter une couche ou un fichier, se poser la question : **« quel est son unique motif de changement ? »**
