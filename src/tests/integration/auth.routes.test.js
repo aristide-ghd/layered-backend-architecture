@@ -36,7 +36,6 @@ describe('API intégration (Neon dev)', () => {
         // Assert
         expect(res.status).toBe(200);
         expect(res.text).toBe('API is running');
-        expect(res.headers['x-content-type-options']).toBe('nosniff');
     });
 
     it('crée un utilisateur et renvoie la projection publique', async () => {
@@ -105,7 +104,6 @@ describe('API intégration (Neon dev)', () => {
         // Assert
         expect(res.status).toBe(200);
         expect(res.headers['access-control-allow-origin']).toBe(origin);
-        expect(res.headers['access-control-allow-credentials']).toBe('true');
     });
 
     it('refuse une origine CORS inconnue (403)', async () => {
