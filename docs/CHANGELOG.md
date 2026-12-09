@@ -41,6 +41,12 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 - Guide de démarrage (`GUIDE.md`) et protocole de mise à jour
   (`docs/internal/AI_UPDATE_PROTOCOL.md`).
 
+### 🔒 Durcissement sécurité (post v0.1.0)
+
+- Rate limiting sur les routes d'authentification (20 req / 15 min / IP → `429`).
+- Masquage des détails des erreurs non opérationnelles en production.
+- Tests des en-têtes Helmet, du CORS et du `429`.
+
 ---
 
 ## 🗺️ À venir
@@ -52,5 +58,5 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 ---
 
-**Dernière mise à jour** : 6 décembre 2026
+**Dernière mise à jour** : 9 décembre 2026
 **Version** : 0.1.0

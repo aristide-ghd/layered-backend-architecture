@@ -92,6 +92,14 @@ migrations puis lance `npm run test:ci`. Il attend trois secrets de dépôt :
 | `TEST_JWT_ACCESS_SECRET`  | Secret d'accès (32 caractères minimum)    |
 | `TEST_JWT_REFRESH_SECRET` | Secret de refresh (32 caractères minimum) |
 
+## Sécurité
+
+- **Helmet** : en-têtes HTTP durcis.
+- **CORS** : liste blanche via `ALLOWED_ORIGINS` / `FRONTEND_URL`.
+- **Rate limiting** : routes d'authentification limitées à 20 requêtes / 15 min
+  par IP (`429 TOO_MANY_REQUESTS`).
+- **Erreurs** : les détails des erreurs techniques sont masqués en production.
+
 ## Architecture en un coup d'œil
 
 ```text
