@@ -9,7 +9,7 @@ require('dotenv').config();
  *
  * Usage :
  *   const config = require('../config');
- *   jwt.sign(payload, config.jwt.secret);
+ *   jwt.sign(payload, config.jwt.accessSecret);
  */
 const envSchema = Joi.object({
     NODE_ENV: Joi.string()
@@ -22,14 +22,25 @@ const envSchema = Joi.object({
         .required()
         .description('URL de connexion PostgreSQL'),
 
-    JWT_SECRET: Joi.string()
+    JWT_ACCESS_SECRET: Joi.string()
         .min(32)
         .required()
         .description('Secret JWT (32 caractères minimum)'),
 
-    JWT_EXPIRES_IN: Joi.string().default('15m'),
+    JWT_REFRESH_SECRET: Joi.string()
+        .min(32)
+        .required()
+        .description('Secret JWT de refresh (32 caractères minimum)'),
+
+    JWT_ACCESS_EXPIRES_IN: Joi.string().default('15m'),
 
     JWT_REFRESH_EXPIRES_IN: Joi.string().default('7d'),
+
+    OTP_CODE_LENGTH: Joi.number().integer().min(4).max(10).default(6),
+
+    OTP_MAX_ATTEMPTS: Joi.number().integer().min(1).default(5),
+
+    OTP_TTL_MINUTES: Joi.number().integer().min(1).default(10),
 
     ALLOWED_ORIGINS: Joi.string()
         .allow('')
@@ -72,8 +83,15 @@ module.exports = {
     },
 
     jwt: {
-        secret: envVars.JWT_SECRET,
-        expiresIn: envVars.JWT_EXPIRES_IN,
+        accessSecret: envVars.JWT_ACCESS_SECRET,
+        refreshSecret: envVars.JWT_REFRESH_SECRET,
+        accessExpiresIn: envVars.JWT_ACCESS_EXPIRES_IN,
         refreshExpiresIn: envVars.JWT_REFRESH_EXPIRES_IN,
+    },
+
+    otp: {
+        codeLength: envVars.OTP_CODE_LENGTH,
+        maxAttempts: envVars.OTP_MAX_ATTEMPTS,
+        ttlMinutes: envVars.OTP_TTL_MINUTES,
     },
 };
