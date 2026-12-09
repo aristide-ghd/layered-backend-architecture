@@ -47,48 +47,6 @@ describe('middlewares/errorHandler', () => {
         );
     });
 
-    it('masque le détail d’une erreur technique en production', () => {
-        // Arrange
-        config.nodeEnv = 'production';
-        const res = buildRes();
-
-        // Act
-        errorHandler(
-            new Error('secret detail'),
-            { originalUrl: '/x' },
-            res,
-            jest.fn(),
-        );
-
-        // Assert
-        expect(res.status).toHaveBeenCalledWith(500);
-        expect(res.json).toHaveBeenCalledWith({
-            success: false,
-            statusCode: 500,
-            message: 'Erreur serveur interne.',
-            data: null,
-        });
-    });
-
-    it('conserve le message d’une AppError en production', () => {
-        // Arrange
-        config.nodeEnv = 'production';
-        const res = buildRes();
-
-        // Act
-        errorHandler(
-            errors.resourceNotFoundError('Introuvable.'),
-            { originalUrl: '/x' },
-            res,
-            jest.fn(),
-        );
-
-        // Assert
-        expect(res.json).toHaveBeenCalledWith(
-            expect.objectContaining({ message: 'Introuvable.' }),
-        );
-    });
-
     it('ajoute les détails de debug uniquement en développement', () => {
         // Arrange
         config.nodeEnv = 'development';

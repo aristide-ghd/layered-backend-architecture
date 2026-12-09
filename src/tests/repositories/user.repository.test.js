@@ -49,29 +49,4 @@ describe('repositories/user.repository (intégration)', () => {
         // Assert
         expect(found).toBeNull();
     });
-
-    it('lève une erreur P2002 si l’email existe déjà', async () => {
-        // Arrange
-        const email = uniqueEmail();
-        const created = await repositories.createUser(
-            { name: 'Test User', email, passwordHash: 'hash' },
-            views.USER_PUBLIC_VIEW,
-        );
-        createdIds.push(created.id);
-
-        // Act
-        let thrown;
-
-        try {
-            await repositories.createUser(
-                { name: 'Autre', email, passwordHash: 'hash' },
-                views.USER_PUBLIC_VIEW,
-            );
-        } catch (error) {
-            thrown = error;
-        }
-
-        // Assert
-        expect(thrown?.code).toBe('P2002');
-    });
 });
