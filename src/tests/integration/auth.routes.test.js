@@ -1,6 +1,8 @@
 const request = require('supertest');
 
 const app = require('../../app');
+const config = require('../../config');
+const repositories = require('../../repositories');
 const { prisma } = require('../../../lib/prisma');
 const {
     uniqueEmail,
@@ -90,5 +92,46 @@ describe('API intégration (Neon dev)', () => {
         // Assert
         expect(res.status).toBe(404);
         expect(res.body).toMatchObject({ success: false, statusCode: 404 });
+    });
+
+    it('accepte une origine CORS autorisée', async () => {
+        // Arrange
+        const origin = config.cors.allowedOrigins[0];
+
+        // Act
+        const res = await request(app).get('/').set('Origin', origin);
+
+        // Assert
+        expect(res.status).toBe(200);
+        expect(res.headers['access-control-allow-origin']).toBe(origin);
+    });
+
+    it('refuse une origine CORS inconnue (403)', async () => {
+        // Act
+        const res = await request(app)
+            .get('/')
+            .set('Origin', 'http://evil.example');
+
+        // Assert
+        expect(res.status).toBe(403);
+        expect(res.body).toMatchObject({ success: false, statusCode: 403 });
+    });
+
+    it('renvoie 500 si une dépendance échoue', async () => {
+        // Arrange
+        jest.spyOn(repositories, 'createUser').mockRejectedValue(
+            new Error('boom'),
+        );
+
+        // Act
+        const res = await register({ email: uniqueEmail() });
+
+        // Assert
+        expect(res.status).toBe(500);
+        expect(res.body).toMatchObject({
+            success: false,
+            statusCode: 500,
+            data: null,
+        });
     });
 });

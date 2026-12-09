@@ -18,11 +18,15 @@ exports.errorHandler = (err, req, res, next) => {
     }
 
     const error = normalizeError(err);
+    const hideDetails =
+        config.nodeEnv === 'production' && !(error instanceof errors.AppError);
 
     const response = {
         success: false,
         statusCode: error.statusCode || 500,
-        message: error.message || 'Erreur serveur interne.',
+        message: hideDetails
+            ? 'Erreur serveur interne.'
+            : error.message || 'Erreur serveur interne.',
         data: null,
     };
 
