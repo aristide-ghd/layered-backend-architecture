@@ -36,6 +36,14 @@ enum LoanStatus {
   OVERDUE
 }
 
+/// Objectif d'un code OTP
+enum OtpPurpose {
+  /// Vérification de l'adresse email
+  EMAIL_VERIFICATION
+  /// Réinitialisation du mot de passe
+  PASSWORD_RESET
+}
+
 // ═══════════════════════════════════════════════════════════
 // USER (Utilisateur)
 // ═══════════════════════════════════════════════════════════
@@ -51,6 +59,12 @@ model User {
   name         String
   /// Rôle applicatif (admin ou bibliothécaire)
   role         Role   @default(LIBRARIAN)
+  /// Version des jetons (incrémentée pour révoquer les sessions)
+  tokenVersion Int    @default(0)
+
+  // ── Relations ─────────────────────────────────────────
+  /// Codes OTP associés à cet utilisateur
+  otpCodes OtpCode[]
 
   // ── Horodatage ────────────────────────────────────────
   /// Date de création
@@ -65,11 +79,11 @@ model User {
 model Member {
   // ── Identité ──────────────────────────────────────────
   /// Identifiant unique (UUID)
-  id     String  @id @default(dbgenerated("gen_random_uuid()"))
+  id     String       @id @default(dbgenerated("gen_random_uuid()"))
   /// Nom complet du membre
   name   String
   /// Adresse email unique
-  email  String  @unique
+  email  String       @unique
   /// Numéro de téléphone (optionnel)
   phone  String?
   /// Statut du membre
@@ -157,4 +171,39 @@ model Loan {
   @@index([bookId])
   @@index([memberId])
   @@index([status])
+}
+
+// ═══════════════════════════════════════════════════════════
+// OTP CODE (Code de vérification)
+// ═══════════════════════════════════════════════════════════
+model OtpCode {
+  // ── Identité ──────────────────────────────────────────
+  /// Identifiant unique (UUID)
+  id       String @id @default(dbgenerated("gen_random_uuid()"))
+  /// Utilisateur destinataire du code
+  userId   String
+  /// Utilisateur concerné
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Hash du code OTP (le code en clair n'est jamais stocké)
+  codeHash String
+
+  // ── Vérification ──────────────────────────────────────
+  /// Objectif du code (vérification email, réinitialisation…)
+  purpose    OtpPurpose @default(EMAIL_VERIFICATION)
+  /// Nombre de tentatives de vérification échouées
+  attempts   Int        @default(0)
+  /// Date d'expiration du code
+  expiresAt  DateTime
+  /// Date de consommation du code (null tant qu'il n'est pas utilisé)
+  consumedAt DateTime?
+
+  // ── Horodatage ────────────────────────────────────────
+  /// Date de création
+  createdAt DateTime @default(now())
+  /// Date de dernière mise à jour
+  updatedAt DateTime @updatedAt
+
+  // ── Index ─────────────────────────────────────────────
+  @@index([userId])
+  @@index([expiresAt])
 }
