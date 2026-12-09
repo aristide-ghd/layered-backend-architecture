@@ -6,7 +6,6 @@ describe('errors/domains/common.errors', () => {
         ['invalidFormatError', 400, 'INVALID_FORMAT'],
         ['unauthorizedError', 401, 'UNAUTHORIZED'],
         ['forbiddenError', 403, 'FORBIDDEN'],
-        ['tooManyRequestsError', 429, 'TOO_MANY_REQUESTS'],
         ['resourceNotFoundError', 404, 'RESOURCE_NOT_FOUND'],
         ['resourceAlreadyExistsError', 409, 'RESOURCE_ALREADY_EXISTS'],
         ['serverError', 500, 'SERVER_ERROR'],

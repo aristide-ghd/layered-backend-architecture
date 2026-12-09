@@ -8,7 +8,6 @@ const controllers = require('../controllers');
 /** Déclare POST /auth/register et le branche sur le contrôleur auth. */
 router.post(
     '/register',
-    middlewares.authRateLimiter,
     middlewares.validate(validators.authRegisterSchema),
     controllers.registerUser,
 );

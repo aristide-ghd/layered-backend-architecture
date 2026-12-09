@@ -44,7 +44,6 @@ En développement (`NODE_ENV=development`), une clé `debug` est ajoutée :
 | `RESOURCE_ALREADY_EXISTS` | `409` | Ressource déjà existante.    |
 | `UNAUTHORIZED`            | `401` | Non authentifié.             |
 | `FORBIDDEN`               | `403` | Accès interdit.              |
-| `TOO_MANY_REQUESTS`       | `429` | Trop de requêtes.            |
 
 > Les codes propres à un domaine sont documentés dans
 > `docs/<domaine>/api/99-annexes.md`.
@@ -72,8 +71,6 @@ réponse HTTP :
   jamais de réponse HTTP.
 - Seul le middleware `errorHandler` traduit une erreur en réponse.
 - Les erreurs inattendues sont journalisées en développement.
-- En production, le message des erreurs non opérationnelles est remplacé par
-  « Erreur serveur interne. » afin de ne pas divulguer de détails techniques.
 
 ---
 
@@ -84,4 +81,4 @@ réponse HTTP :
 
 ---
 
-**Dernière mise à jour** : 9 décembre 2026
+**Dernière mise à jour** : 6 décembre 2026
