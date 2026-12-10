@@ -1,13 +1,17 @@
 const { prisma } = require('../../lib/prisma');
 
-/** Accès aux données User via Prisma, avec projection (select) fournie par l'appelant. */
-
+/**
+ * Recherche un utilisateur par son email, avec la projection fournie.
+ */
 exports.findUserByEmail = (email, views) =>
     prisma.user.findUnique({
         where: { email },
         select: views,
     });
 
+/**
+ * Crée un utilisateur, avec la projection fournie.
+ */
 exports.createUser = (data, views) =>
     prisma.user.create({
         data,
