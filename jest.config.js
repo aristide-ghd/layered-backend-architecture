@@ -3,16 +3,16 @@
  */
 module.exports = {
     testEnvironment: 'node',
-    roots: ['<rootDir>/src/tests'],
-    testMatch: ['**/*.test.js'],
-    setupFilesAfterEnv: ['<rootDir>/src/tests/setup.js'],
+    roots: ['<rootDir>/tests'],
+    testMatch: ['**/*.test.js', '**/*.spec.js'],
+    setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
     clearMocks: true,
     restoreMocks: true,
     collectCoverageFrom: [
         'src/**/*.js',
         '!src/**/index.js',
+        '!src/**/*.routes.js',
         '!src/config/**',
-        '!src/tests/**',
     ],
     coverageDirectory: 'coverage',
     coverageReporters: ['text', 'lcov', 'html'],
