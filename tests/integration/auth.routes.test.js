@@ -1,6 +1,7 @@
 const request = require('supertest');
 
 const app = require('../../src/app');
+const repositories = require('../../src/repositories');
 const { prisma } = require('../../lib/prisma');
 const {
     uniqueEmail,
@@ -90,5 +91,23 @@ describe('API intégration (Neon dev)', () => {
         // Assert
         expect(res.status).toBe(404);
         expect(res.body).toMatchObject({ success: false, statusCode: 404 });
+    });
+
+    it('renvoie 500 si une dépendance échoue', async () => {
+        // Arrange
+        jest.spyOn(repositories, 'createUser').mockRejectedValue(
+            new Error('boom'),
+        );
+
+        // Act
+        const res = await register({ email: uniqueEmail() });
+
+        // Assert
+        expect(res.status).toBe(500);
+        expect(res.body).toMatchObject({
+            success: false,
+            statusCode: 500,
+            data: null,
+        });
     });
 });

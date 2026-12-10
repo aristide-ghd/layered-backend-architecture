@@ -49,16 +49,22 @@ Le serveur expose `GET /` (« API is running ») et monte l'API sous `/api/v1`.
 
 ## Scripts
 
-| Commande                                    | Description                                  |
-| ------------------------------------------- | -------------------------------------------- |
-| `npm run dev`                               | Serveur en développement (`node --watch`)    |
-| `npm start`                                 | Serveur en production                        |
-| `npm run build`                             | `prisma generate` + `prisma migrate deploy`  |
-| `npm run db:migrate`                        | Crée/applique une migration en développement |
-| `npm run db:deploy`                         | Applique les migrations en attente           |
-| `npm run db:push`                           | Pousse le schéma sans migration              |
-| `npm run db:studio`                         | Prisma Studio                                |
-| `npm test` / `test:watch` / `test:coverage` | Tests Jest                                   |
+| Commande                | Description                                  |
+| ----------------------- | -------------------------------------------- |
+| `npm run dev`           | Serveur en développement (`node --watch`)    |
+| `npm start`             | Serveur en production                        |
+| `npm run build`         | `prisma generate` + `prisma migrate deploy`  |
+| `npm run db:migrate`    | Crée/applique une migration en développement |
+| `npm run db:deploy`     | Applique les migrations en attente           |
+| `npm run db:push`       | Pousse le schéma sans migration              |
+| `npm run db:studio`     | Prisma Studio                                |
+| `npm test`              | Tests Jest (`--runInBand`)                   |
+| `npm run test:watch`    | Tests en mode watch                          |
+| `npm run test:coverage` | Tests + couverture (seuil global 70 %)       |
+| `npm run test:ci`       | Tests CI (`--ci --coverage --runInBand`)     |
+
+Le rapport de couverture HTML est généré dans `coverage/lcov-report/index.html`
+par `npm run test:coverage`.
 
 ## Architecture en un coup d'œil
 
