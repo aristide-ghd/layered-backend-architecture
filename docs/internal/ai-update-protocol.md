@@ -22,8 +22,8 @@ Pour chaque nouvel endpoint ou modification de contrat :
 
 - [ ] Documenter l'endpoint dans `docs/api/<domaine>/NN-<section>.md`.
 - [ ] Mettre à jour les erreurs du domaine dans `docs/api/<domaine>/99-annexes.md`.
-- [ ] Mettre à jour les codes partagés dans `docs/reference/errors.md` si nécessaire.
-- [ ] Mettre à jour les conventions dans `docs/reference/conventions.md` si nécessaire.
+- [ ] Mettre à jour les codes partagés dans `docs/errors/reference-erreurs.md` si nécessaire.
+- [ ] Mettre à jour les conventions dans `docs/api/conventions.md` si nécessaire.
 - [ ] Mettre à jour les exemples dans `docs/api/<domaine>/GUIDE.md`.
 - [ ] Mettre à jour la table des matières et les statistiques de `docs/api/<domaine>/README.md`.
 - [ ] Mettre à jour la table des matières, les statistiques et la date de `docs/README.md`.
@@ -41,16 +41,15 @@ Pour chaque nouvel endpoint ou modification de contrat :
 ## 📂 Règle d'organisation
 
 - `docs/architecture/` : architecture en couches, barrels et sens des dépendances.
-- `docs/api/` : documentation de l'API organisée par domaine (`docs/api/<domaine>/` : `README.md`, `GUIDE.md`, fichiers `NN-<section>.md` et `99-annexes.md`).
+- `docs/api/` : documentation de l'API organisée par domaine (`docs/api/<domaine>/` : `README.md`, `GUIDE.md`, fichiers `NN-<section>.md` et `99-annexes.md`) et conventions transverses (`conventions.md`).
 - `docs/email/` : guide générique d'intégration email (SRP, indépendance du fournisseur).
-- `docs/errors/` : guide générique de gestion des erreurs + note d'implémentation propre au projet.
+- `docs/errors/` : guide générique de gestion des erreurs, contrat d'erreur exposé au client (`reference-erreurs.md`) et note d'implémentation propre au projet.
 - `docs/tooling/` : outillage et qualité du code (guide Prettier + implémentation du projet).
 - `docs/validation/` : validation des données avec Joi (guide générique + implémentation du projet).
-- `docs/reference/` : ressources transverses destinées au consommateur de l'API (conventions, contrat d'erreur, codes partagés).
 - `docs/internal/` : documentation interne et processus (protocole IA).
 - `docs/CHANGELOG.md` : historique global des versions.
 
-> Distinction : `docs/reference/errors.md` décrit le **contrat exposé au client** ; `docs/errors/implementation-erreurs-layered-backend.md` décrit l'**architecture interne** du code d'erreur. Les deux doivent rester cohérents.
+> Distinction : `docs/errors/reference-erreurs.md` décrit le **contrat exposé au client** ; `docs/errors/implementation-erreurs-layered-backend.md` décrit l'**architecture interne** du code d'erreur. Les deux doivent rester cohérents.
 
 ---
 

@@ -19,8 +19,8 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 ### **Référence**
 
-- 📐 [**Conventions**](../../reference/conventions.md) - Base URL, headers, formats
-- ⚠️ [**Erreurs partagées**](../../reference/errors.md) - Enveloppe et codes communs
+- 📐 [**Conventions**](../../api/conventions.md) - Base URL, headers, formats
+- ⚠️ [**Erreurs partagées**](../../errors/reference-erreurs.md) - Enveloppe et codes communs
 
 ---
 
@@ -46,8 +46,8 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 - [Guide du domaine](./GUIDE.md)
 - [Documentation de l'endpoint](./01-authentication.md)
 - [Annexes du domaine](./99-annexes.md)
-- [Conventions](../../reference/conventions.md)
-- [Erreurs partagées](../../reference/errors.md)
+- [Conventions](../../api/conventions.md)
+- [Erreurs partagées](../../errors/reference-erreurs.md)
 
 ---
 

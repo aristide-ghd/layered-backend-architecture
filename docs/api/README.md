@@ -24,8 +24,8 @@ docs/api/<domaine>/
 
 ## Référence transverse
 
-- [Conventions de l'API](../reference/conventions.md) — base URL, headers, formats, codes HTTP
-- [Erreurs partagées](../reference/errors.md) — enveloppe et codes d'erreur communs
+- [Conventions de l'API](./conventions.md) — base URL, headers, formats, codes HTTP
+- [Erreurs partagées](../errors/reference-erreurs.md) — enveloppe et codes d'erreur communs
 
 > Seuls les endpoints **implémentés** sont documentés, conformément au
 > [protocole de mise à jour](../internal/ai-update-protocol.md).
