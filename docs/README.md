@@ -22,11 +22,13 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 ### **API**
 
 - 🌐 [**README.md**](./api/README.md) - Documentation API organisée par domaine (`api/<domaine>/`)
+- 📐 [**conventions.md**](./api/conventions.md) - Base URL, headers, formats, codes HTTP
 
 ### **Erreurs**
 
 - ⚠️ [**Guide de gestion des erreurs**](./errors/guide-gestion-erreurs-centralisee.md) - Guide générique : `AppError`, codes, normalisation, réponse HTTP
 - 🛠️ [**Implémentation (projet)**](./errors/implementation-erreurs-layered-backend.md) - Codes, fabriques et middlewares dans le dépôt
+- ⚠️ [**reference-erreurs.md**](./errors/reference-erreurs.md) - Contrat exposé au client : enveloppe et codes d'erreur partagés
 
 ### **Tooling**
 
@@ -41,11 +43,6 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 ### **Email**
 
 - ✉️ [**Guide d'intégration email**](./email/guide-integration-email.md) - Guide générique (architecture SRP, indépendance fournisseur)
-
-### **Référence API**
-
-- 📐 [**conventions.md**](./reference/conventions.md) - Base URL, headers, formats, codes HTTP
-- ⚠️ [**errors.md**](./reference/errors.md) - Enveloppe et codes d'erreur partagés
 
 ---
 
@@ -64,7 +61,7 @@ API de gestion de prêts de bibliothèque.
 
 - **Total endpoints :** 1
 - **Domaines :** 1 (`auth`)
-- **Dossiers transverses :** 7 (`api`, `architecture`, `email`, `errors`, `tooling`, `validation`, `reference`)
+- **Dossiers transverses :** 6 (`api`, `architecture`, `email`, `errors`, `tooling`, `validation`)
 - **Version actuelle :** 0.1.0 (inscription — 6 décembre 2026)
 
 ---
@@ -74,8 +71,8 @@ API de gestion de prêts de bibliothèque.
 - [Documentation Auth](./api/auth/README.md)
 - [API par domaine](./api/README.md)
 - [Architecture](./architecture/architecture-projet.md)
-- [Conventions](./reference/conventions.md)
-- [Erreurs partagées](./reference/errors.md)
+- [Conventions](./api/conventions.md)
+- [Erreurs partagées](./errors/reference-erreurs.md)
 - [Gestion des erreurs](./errors/guide-gestion-erreurs-centralisee.md)
 - [Validation des données](./validation/validation-donnees.md)
 - [Changelog](./CHANGELOG.md)

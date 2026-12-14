@@ -22,6 +22,9 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 - Dossier `docs/api/` dédié à la documentation API organisée par domaine
   (`docs/api/<domaine>/` : index, guide, sections `NN-*.md` et annexes),
   en remplacement de l'ancien dossier `docs/domains/`.
+- Suppression du dossier `docs/reference/` : les conventions sont déplacées
+  dans `docs/api/conventions.md` et le contrat d'erreur dans
+  `docs/errors/reference-erreurs.md`.
 - Mise à jour de l'index, des liens croisés et du protocole IA.
 
 ### 🛠️ Documentation transverse et outillage (14 décembre 2026)

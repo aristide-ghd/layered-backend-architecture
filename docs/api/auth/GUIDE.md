@@ -63,7 +63,7 @@ curl -X POST http://localhost:3000/api/v1/auth/register \
 | Corps invalide     | `400 VALIDATION_ERROR`     |
 
 Détail : [annexes du domaine](./99-annexes.md) et
-[référence des erreurs](../../reference/errors.md).
+[référence des erreurs](../../errors/reference-erreurs.md).
 
 ---
 

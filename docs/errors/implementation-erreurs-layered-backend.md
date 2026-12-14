@@ -265,7 +265,7 @@ exports.loanNotFoundError = (message = 'Prêt introuvable.', errorCode = ERROR_C
 
 6. Ajouter un test unitaire de la fabrique dans `tests/unit/errors/`.
 
-7. Mettre à jour `docs/reference/errors.md` avec les nouveaux codes exposés au client.
+7. Mettre à jour `docs/errors/reference-erreurs.md` avec les nouveaux codes exposés au client.
 
 ## 14. Checklist
 
@@ -276,4 +276,4 @@ exports.loanNotFoundError = (message = 'Prêt introuvable.', errorCode = ERROR_C
 - [ ] La fabrique est ajoutée au barrel `domains/index.js`.
 - [ ] `notFound` reste monté avant `errorHandler`.
 - [ ] Les tests d'erreur passent.
-- [ ] La référence client (`docs/reference/errors.md`) est à jour.
+- [ ] La référence client (`docs/errors/reference-erreurs.md`) est à jour.

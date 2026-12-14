@@ -46,7 +46,7 @@ Enveloppe commune à toutes les réponses réussies :
 }
 ```
 
-Les erreurs sont décrites dans [errors.md](./errors.md).
+Les erreurs sont décrites dans [errors.md](../errors/reference-erreurs.md).
 
 ---
 
@@ -70,7 +70,7 @@ Les erreurs sont décrites dans [errors.md](./errors.md).
 
 ## 🔗 Liens Utiles
 
-- [Erreurs](./errors.md)
+- [Erreurs](../errors/reference-erreurs.md)
 - [Index global](../README.md)
 - [Changelog](../CHANGELOG.md)
 
