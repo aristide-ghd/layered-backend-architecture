@@ -16,12 +16,12 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 ### **Architecture & Domaines**
 
 - 📐 [**architecture-projet.md**](./architecture/architecture-projet.md) - Architecture en couches (dépendances, barrels, conventions)
-- 🔐 [**auth/**](./domains/auth/README.md) - Domaine d'authentification et inscription du personnel
+- 🔐 [**auth/**](./api/auth/README.md) - Domaine d'authentification et inscription du personnel
 - 📝 [**CHANGELOG.md**](./CHANGELOG.md) - Historique des versions
 
 ### **API**
 
-- 🌐 [**routes-api.md**](./api/routes-api.md) - Vue d'ensemble des routes implémentées sous `/api/v1`
+- 🌐 [**README.md**](./api/README.md) - Documentation API organisée par domaine (`api/<domaine>/`)
 
 ### **Erreurs**
 
@@ -71,8 +71,8 @@ API de gestion de prêts de bibliothèque.
 
 ## 🔗 Liens Utiles
 
-- [Documentation Auth](./domains/auth/README.md)
-- [API (routes)](./api/routes-api.md)
+- [Documentation Auth](./api/auth/README.md)
+- [API par domaine](./api/README.md)
 - [Architecture](./architecture/architecture-projet.md)
 - [Conventions](./reference/conventions.md)
 - [Erreurs partagées](./reference/errors.md)

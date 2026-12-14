@@ -19,8 +19,9 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
   et `docs/implementation/`.
 - Renommage de `docs/architecture/ARCHITECTURE.md` en
   `docs/architecture/architecture-projet.md`.
-- Ajout du dossier `docs/api/` avec `routes-api.md` (vue d'ensemble des
-  routes implémentées).
+- Dossier `docs/api/` dédié à la documentation API organisée par domaine
+  (`docs/api/<domaine>/` : index, guide, sections `NN-*.md` et annexes),
+  en remplacement de l'ancien dossier `docs/domains/`.
 - Mise à jour de l'index, des liens croisés et du protocole IA.
 
 ### 🛠️ Documentation transverse et outillage (14 décembre 2026)
