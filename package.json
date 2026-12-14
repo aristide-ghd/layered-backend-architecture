@@ -20,9 +20,13 @@
     "test:watch": "cross-env NODE_ENV=test jest --watch",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage",
     "test:ci": "cross-env NODE_ENV=test jest --ci --coverage --runInBand",
-    "format": "prettier --write \"**/*.{js,json}\"",
-    "format:check": "prettier --check \"**/*.{js,json}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
     "postinstall": "prisma generate"
+  },
+  "lint-staged": {
+    "*.{js,json,md,html,css}": "prettier --write"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
@@ -39,7 +43,9 @@
   },
   "devDependencies": {
     "cross-env": "^10.1.0",
+    "husky": "^9.1.7",
     "jest": "^30.5.2",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "prisma": "^7.10.0",
     "supertest": "^7.1.0"
