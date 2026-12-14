@@ -7,7 +7,7 @@ entrantes avant qu'elles n'atteignent les couches métiers et la base de donnée
 
 Ce guide est **indépendant du projet** : les principes s'appliquent à n'importe quelle API
 Node.js/Express qui utilise Joi. Pour la configuration propre à ce dépôt, voir
-[Implémentation de la validation](../implementation/validation.md).
+[Implémentation de la validation](validation-donnees.md).
 
 ## 1. Flux d'une requête validée
 
