@@ -17,20 +17,17 @@ describe('validators/auth.validator', () => {
         expect(value.email).toBe('alice@example.com');
     });
 
-    it.each(['name', 'email', 'password'])(
-        'refuse un corps sans %s',
-        (field) => {
-            // Arrange
-            const body = { ...validBody };
-            delete body[field];
+    it.each(['name', 'email', 'password'])('refuse un corps sans %s', (field) => {
+        // Arrange
+        const body = { ...validBody };
+        delete body[field];
 
-            // Act
-            const { error } = authRegisterSchema.validate(body);
+        // Act
+        const { error } = authRegisterSchema.validate(body);
 
-            // Assert
-            expect(error).toBeDefined();
-        },
-    );
+        // Assert
+        expect(error).toBeDefined();
+    });
 
     it.each([
         ['un nom trop court', { name: 'A' }],

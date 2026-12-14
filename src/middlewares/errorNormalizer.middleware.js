@@ -14,9 +14,7 @@ exports.normalizeError = (err) => {
     // Prisma — violation de contrainte d'unicité
     if (err.code === 'P2002') {
         const field = err.meta?.target?.[0] || 'champ';
-        return errors.resourceAlreadyExistsError(
-            `La valeur du champ "${field}" existe déjà.`,
-        );
+        return errors.resourceAlreadyExistsError(`La valeur du champ "${field}" existe déjà.`);
     }
 
     // Prisma — ressource non trouvée

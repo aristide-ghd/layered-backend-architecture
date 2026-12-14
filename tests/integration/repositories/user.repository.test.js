@@ -26,10 +26,7 @@ describe('repositories/user.repository (intégration)', () => {
         );
         createdIds.push(created.id);
 
-        const found = await repositories.findUserByEmail(
-            email,
-            views.USER_PUBLIC_VIEW,
-        );
+        const found = await repositories.findUserByEmail(email, views.USER_PUBLIC_VIEW);
 
         // Assert
         expect(created).toMatchObject({ name: 'Test User', email });
@@ -41,10 +38,7 @@ describe('repositories/user.repository (intégration)', () => {
 
     it('renvoie null pour un email inconnu', async () => {
         // Act
-        const found = await repositories.findUserByEmail(
-            uniqueEmail(),
-            views.USER_PUBLIC_VIEW,
-        );
+        const found = await repositories.findUserByEmail(uniqueEmail(), views.USER_PUBLIC_VIEW);
 
         // Assert
         expect(found).toBeNull();

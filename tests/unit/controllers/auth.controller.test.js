@@ -1,9 +1,6 @@
 const controllers = require('../../../src/controllers');
 const services = require('../../../src/services');
-const {
-    buildUser,
-    buildRegisterPayload,
-} = require('../../fixtures/users.fixture');
+const { buildUser, buildRegisterPayload } = require('../../fixtures/users.fixture');
 const { buildRes } = require('../../helpers/http.helper');
 
 describe('controllers/auth.controller', () => {
@@ -14,9 +11,7 @@ describe('controllers/auth.controller', () => {
     it('répond 201 avec l’enveloppe de succès', async () => {
         // Arrange
         const user = buildUser();
-        const register = jest
-            .spyOn(services, 'registerUser')
-            .mockResolvedValue(user);
+        const register = jest.spyOn(services, 'registerUser').mockResolvedValue(user);
         const req = { body: buildRegisterPayload() };
         const res = buildRes();
 

@@ -1,6 +1,4 @@
-const {
-    normalizeError,
-} = require('../../../src/middlewares/errorNormalizer.middleware');
+const { normalizeError } = require('../../../src/middlewares/errorNormalizer.middleware');
 const errors = require('../../../src/errors');
 
 describe('middlewares/errorNormalizer', () => {

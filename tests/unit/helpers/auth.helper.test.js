@@ -19,13 +19,9 @@ describe('helpers/auth.helper', () => {
             email: data.email,
             passwordHash: 'hashed',
         };
-        const find = jest
-            .spyOn(repositories, 'findUserByEmail')
-            .mockResolvedValue(null);
+        const find = jest.spyOn(repositories, 'findUserByEmail').mockResolvedValue(null);
         const hash = jest.spyOn(utils, 'hash').mockResolvedValue('hashed');
-        const build = jest
-            .spyOn(builders, 'buildUserCreatePayload')
-            .mockReturnValue(hashedPayload);
+        const build = jest.spyOn(builders, 'buildUserCreatePayload').mockReturnValue(hashedPayload);
 
         // Act
         const result = await helpers.prepareRegistration(data);

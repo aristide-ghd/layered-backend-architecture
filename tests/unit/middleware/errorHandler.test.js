@@ -1,8 +1,6 @@
 const config = require('../../../src/config');
 const errors = require('../../../src/errors');
-const {
-    errorHandler,
-} = require('../../../src/middlewares/errorHandler.middleware');
+const { errorHandler } = require('../../../src/middlewares/errorHandler.middleware');
 const { buildRes } = require('../../helpers/http.helper');
 
 describe('middlewares/errorHandler', () => {
@@ -55,12 +53,7 @@ describe('middlewares/errorHandler', () => {
         const res = buildRes();
 
         // Act
-        errorHandler(
-            errors.resourceNotFoundError('Introuvable.'),
-            { originalUrl: '/x' },
-            res,
-            jest.fn(),
-        );
+        errorHandler(errors.resourceNotFoundError('Introuvable.'), { originalUrl: '/x' }, res, jest.fn());
 
         // Assert
         const body = res.json.mock.calls[0][0];
@@ -75,12 +68,7 @@ describe('middlewares/errorHandler', () => {
         const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
         // Act
-        errorHandler(
-            new Error('boom'),
-            { originalUrl: '/x' },
-            buildRes(),
-            jest.fn(),
-        );
+        errorHandler(new Error('boom'), { originalUrl: '/x' }, buildRes(), jest.fn());
 
         // Assert
         expect(spy).toHaveBeenCalled();

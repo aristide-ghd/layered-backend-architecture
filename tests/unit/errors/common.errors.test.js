@@ -9,20 +9,17 @@ describe('errors/domains/common.errors', () => {
         ['resourceNotFoundError', 404, 'RESOURCE_NOT_FOUND'],
         ['resourceAlreadyExistsError', 409, 'RESOURCE_ALREADY_EXISTS'],
         ['serverError', 500, 'SERVER_ERROR'],
-    ])(
-        '%s applique les valeurs par défaut',
-        (factory, statusCode, errorCode) => {
-            // Act
-            const error = errors[factory]();
+    ])('%s applique les valeurs par défaut', (factory, statusCode, errorCode) => {
+        // Act
+        const error = errors[factory]();
 
-            // Assert
-            expect(error).toBeInstanceOf(errors.AppError);
-            expect(error.statusCode).toBe(statusCode);
-            expect(error.errorCode).toBe(errorCode);
-            expect(typeof error.message).toBe('string');
-            expect(error.isOperational).toBe(true);
-        },
-    );
+        // Assert
+        expect(error).toBeInstanceOf(errors.AppError);
+        expect(error.statusCode).toBe(statusCode);
+        expect(error.errorCode).toBe(errorCode);
+        expect(typeof error.message).toBe('string');
+        expect(error.isOperational).toBe(true);
+    });
 
     it('utilise les valeurs fournies quand elles sont passées', () => {
         // Act

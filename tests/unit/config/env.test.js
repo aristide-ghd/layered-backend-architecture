@@ -59,10 +59,7 @@ describe('config/env', () => {
         expect(config.nodeEnv).toBe('development');
         expect(config.databaseUrl).toBe(baseEnv().DATABASE_URL);
         expect(config.jwt.accessSecret).toBe(baseEnv().JWT_ACCESS_SECRET);
-        expect(config.cors.allowedOrigins).toEqual([
-            'http://a.com',
-            'http://b.com',
-        ]);
+        expect(config.cors.allowedOrigins).toEqual(['http://a.com', 'http://b.com']);
     });
 
     it('applique les valeurs par défaut', () => {
