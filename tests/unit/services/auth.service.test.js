@@ -2,10 +2,7 @@ const services = require('../../../src/services');
 const helpers = require('../../../src/helpers');
 const repositories = require('../../../src/repositories');
 const views = require('../../../src/views');
-const {
-    buildRegisterPayload,
-    buildUser,
-} = require('../../fixtures/users.fixture');
+const { buildRegisterPayload, buildUser } = require('../../fixtures/users.fixture');
 
 describe('services/auth.service', () => {
     afterEach(() => {
@@ -21,12 +18,8 @@ describe('services/auth.service', () => {
             passwordHash: 'hashed',
         };
         const user = buildUser({ name: data.name, email: data.email });
-        const prepare = jest
-            .spyOn(helpers, 'prepareRegistration')
-            .mockResolvedValue(payload);
-        const create = jest
-            .spyOn(repositories, 'createUser')
-            .mockResolvedValue(user);
+        const prepare = jest.spyOn(helpers, 'prepareRegistration').mockResolvedValue(payload);
+        const create = jest.spyOn(repositories, 'createUser').mockResolvedValue(user);
 
         // Act
         const result = await services.registerUser(data);

@@ -9,7 +9,7 @@ règles métier (quota, disponibilité, retards, amendes).
 
 > Ce projet illustre du _layered_ classique (`package-by-layer` + _Service Layer
 > pattern_). Ce **n'est pas** de la Clean/Hexagonal Architecture stricte. Voir
-> [`src/ARCHITECTURE.md`](src/ARCHITECTURE.md).
+> [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
 
 ## Documentation
 
@@ -18,6 +18,15 @@ Documentation détaillée de l'API dans [`docs/`](docs/README.md) :
 [endpoint d'inscription](docs/domains/auth/api/01-authentication.md),
 [conventions](docs/reference/conventions.md), [erreurs](docs/reference/errors.md),
 [changelog](docs/CHANGELOG.md).
+
+Guides transverses :
+
+- [Gestion centralisée des erreurs](docs/guides/errors.md) et son
+  [implémentation dans le projet](docs/implementation/errors.md)
+- [Intégration Prettier](docs/guides/prettier.md) et son
+  [implémentation dans le projet](docs/implementation/prettier.md)
+- [Validation des données](docs/guides/validation.md)
+- [Guide générique d'intégration email](docs/guides/email.md)
 
 ## Stack
 
@@ -62,9 +71,14 @@ Le serveur expose `GET /` (« API is running ») et monte l'API sous `/api/v1`.
 | `npm run test:watch`    | Tests en mode watch                          |
 | `npm run test:coverage` | Tests + couverture (seuil global 70 %)       |
 | `npm run test:ci`       | Tests CI (`--ci --coverage --runInBand`)     |
+| `npm run format`        | Formate tout le dépôt avec Prettier          |
+| `npm run format:check`  | Vérifie la conformité Prettier sans écrire   |
 
 Le rapport de couverture HTML est généré dans `coverage/lcov-report/index.html`
 par `npm run test:coverage`.
+
+Avant chaque commit, **husky** exécute **lint-staged**, qui formate avec Prettier
+les fichiers JavaScript, JSON, Markdown, HTML et CSS stagés.
 
 ## Architecture en un coup d'œil
 
@@ -102,7 +116,7 @@ lib/prisma → PostgreSQL
 | `constants/`    | Valeurs partagées (statuts HTTP, enums…).                                     |
 
 Détail complet des frontières et du sens des dépendances :
-[`src/ARCHITECTURE.md`](src/ARCHITECTURE.md).
+[`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
 
 ## Structure
 
@@ -113,7 +127,7 @@ Détail complet des frontières et du sens des dépendances :
 ├── server.js              # point d'entrée HTTP
 ├── src/
 │   ├── app.js             # assemblage Express
-│   ├── ARCHITECTURE.md    # documentation de l'architecture
+│   ├── ARCHITECTURE.md    # (déplacé dans docs/architecture/ARCHITECTURE.md)
 │   ├── config/            # configuration validée (Joi)
 │   ├── constants/
 │   ├── errors/

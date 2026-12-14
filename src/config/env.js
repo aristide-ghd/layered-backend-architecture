@@ -12,25 +12,15 @@ require('dotenv').config();
  *   jwt.sign(payload, config.jwt.accessSecret);
  */
 const envSchema = Joi.object({
-    NODE_ENV: Joi.string()
-        .valid('development', 'production', 'test')
-        .default('development'),
+    NODE_ENV: Joi.string().valid('development', 'production', 'test').default('development'),
 
     PORT: Joi.number().default(3000),
 
-    DATABASE_URL: Joi.string()
-        .required()
-        .description('URL de connexion PostgreSQL'),
+    DATABASE_URL: Joi.string().required().description('URL de connexion PostgreSQL'),
 
-    JWT_ACCESS_SECRET: Joi.string()
-        .min(32)
-        .required()
-        .description('Secret JWT (32 caractères minimum)'),
+    JWT_ACCESS_SECRET: Joi.string().min(32).required().description('Secret JWT (32 caractères minimum)'),
 
-    JWT_REFRESH_SECRET: Joi.string()
-        .min(32)
-        .required()
-        .description('Secret JWT de refresh (32 caractères minimum)'),
+    JWT_REFRESH_SECRET: Joi.string().min(32).required().description('Secret JWT de refresh (32 caractères minimum)'),
 
     JWT_ACCESS_EXPIRES_IN: Joi.string().default('15m'),
 
@@ -42,9 +32,7 @@ const envSchema = Joi.object({
 
     OTP_TTL_MINUTES: Joi.number().integer().min(1).default(10),
 
-    ALLOWED_ORIGINS: Joi.string()
-        .allow('')
-        .description('Origines CORS autorisées, séparées par des virgules'),
+    ALLOWED_ORIGINS: Joi.string().allow('').description('Origines CORS autorisées, séparées par des virgules'),
 
     FRONTEND_URL: Joi.string().allow(''),
 
@@ -57,9 +45,7 @@ const { error, value: envVars } = envSchema.validate(process.env, {
 });
 
 if (error) {
-    const details = error.details
-        .map((detail) => `  - ${detail.message}`)
-        .join('\n');
+    const details = error.details.map((detail) => `  - ${detail.message}`).join('\n');
     throw new Error(`Erreur de validation de la configuration:\n${details}`);
 }
 

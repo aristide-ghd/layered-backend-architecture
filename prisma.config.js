@@ -8,8 +8,7 @@ const { defineConfig } = require('prisma/config');
  * `src/config/env.js`, qui échoue au démarrage si elle est absente.
  */
 const databaseUrl =
-    process.env.DATABASE_URL ||
-    'postgresql://user:password@localhost:5433/layered_backend?schema=public';
+    process.env.DATABASE_URL || 'postgresql://user:password@localhost:5433/layered_backend?schema=public';
 
 module.exports = defineConfig({
     schema: 'prisma/schema.prisma',

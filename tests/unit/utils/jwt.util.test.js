@@ -42,14 +42,8 @@ describe('utils/jwt.util', () => {
         const { accessToken, refreshToken } = jwtUtil.generateAuthTokens(user);
 
         // Assert
-        expect(() =>
-            jwt.verify(accessToken, config.jwt.refreshSecret),
-        ).toThrow();
-        expect(() =>
-            jwt.verify(refreshToken, config.jwt.accessSecret),
-        ).toThrow();
-        expect(jwt.verify(refreshToken, config.jwt.refreshSecret).userId).toBe(
-            user.id,
-        );
+        expect(() => jwt.verify(accessToken, config.jwt.refreshSecret)).toThrow();
+        expect(() => jwt.verify(refreshToken, config.jwt.accessSecret)).toThrow();
+        expect(jwt.verify(refreshToken, config.jwt.refreshSecret).userId).toBe(user.id);
     });
 });

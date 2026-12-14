@@ -10,10 +10,10 @@ Enveloppe commune à toutes les erreurs :
 
 ```json
 {
-    "success": false,
-    "statusCode": 400,
-    "message": "message lisible",
-    "data": null
+  "success": false,
+  "statusCode": 400,
+  "message": "message lisible",
+  "data": null
 }
 ```
 
@@ -21,12 +21,12 @@ En développement (`NODE_ENV=development`), une clé `debug` est ajoutée :
 
 ```json
 {
-    "debug": {
-        "code": "VALIDATION_ERROR",
-        "timestamp": "2026-12-06T12:00:00.000Z",
-        "path": "/api/v1/auth/register",
-        "stack": "..."
-    }
+  "debug": {
+    "code": "VALIDATION_ERROR",
+    "timestamp": "2026-12-06T12:00:00.000Z",
+    "path": "/api/v1/auth/register",
+    "stack": "..."
+  }
 }
 ```
 

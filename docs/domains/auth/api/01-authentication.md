@@ -25,9 +25,9 @@ Crée un utilisateur (`User`) pour le personnel.
 
 ```json
 {
-    "name": "Ada Lovelace",
-    "email": "ada@example.com",
-    "password": "motdepasse-solide"
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "motdepasse-solide"
 }
 ```
 
@@ -50,17 +50,17 @@ Crée un utilisateur (`User`) pour le personnel.
 
 ```json
 {
-    "success": true,
-    "statusCode": 201,
-    "message": "Utilisateur créé avec succès.",
-    "data": {
-        "id": "0f8fad5b-d9cb-469f-a165-70867728950e",
-        "name": "Ada Lovelace",
-        "email": "ada@example.com",
-        "role": "LIBRARIAN",
-        "createdAt": "2026-12-06T12:00:00.000Z",
-        "updatedAt": "2026-12-06T12:00:00.000Z"
-    }
+  "success": true,
+  "statusCode": 201,
+  "message": "Utilisateur créé avec succès.",
+  "data": {
+    "id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "name": "Ada Lovelace",
+    "email": "ada@example.com",
+    "role": "LIBRARIAN",
+    "createdAt": "2026-12-06T12:00:00.000Z",
+    "updatedAt": "2026-12-06T12:00:00.000Z"
+  }
 }
 ```
 

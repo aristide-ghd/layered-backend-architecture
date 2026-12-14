@@ -1,4 +1,20 @@
+# Dépendances
 node_modules
 package-lock.json
+
+# Variables d'environnement
+.env
+.env.*
+
+# Fichiers générés / uploadés
+uploads
 coverage
+dist
+build
+
+# Configuration IDE
 .idea
+
+# Fichiers minifiés
+*.min.js
+*.min.css

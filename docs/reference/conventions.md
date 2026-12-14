@@ -39,10 +39,10 @@ Enveloppe commune à toutes les réponses réussies :
 
 ```json
 {
-    "success": true,
-    "statusCode": 201,
-    "message": "Utilisateur créé avec succès.",
-    "data": {}
+  "success": true,
+  "statusCode": 201,
+  "message": "Utilisateur créé avec succès.",
+  "data": {}
 }
 ```
 
