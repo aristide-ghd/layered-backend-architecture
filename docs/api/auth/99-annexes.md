@@ -1,6 +1,6 @@
 # 📚 Annexes — Auth
 
-[← Retour à l'authentification](./01-authentication.md) | [Index du domaine](../README.md)
+[← Retour à l'authentification](./01-authentication.md) | [Index du domaine](./README.md)
 
 ---
 
@@ -32,7 +32,7 @@ Voir les [conventions de l'API](../../../reference/conventions.md).
 ## 🔗 Liens Utiles
 
 - [Authentification](./01-authentication.md)
-- [Index du domaine](../README.md)
+- [Index du domaine](./README.md)
 - [Référence des erreurs](../../../reference/errors.md)
 - [Conventions](../../../reference/conventions.md)
 

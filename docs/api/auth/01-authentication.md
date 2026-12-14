@@ -1,6 +1,6 @@
 # 🔐 Authentification
 
-[← Retour à l'index du domaine](../README.md) | [Annexes →](./99-annexes.md)
+[← Retour à l'index du domaine](./README.md) | [Annexes →](./99-annexes.md)
 
 ---
 
@@ -107,8 +107,8 @@ route → validator → controller → service → helper → rule → repositor
 
 ## 🔗 Liens Utiles
 
-- [Index du domaine](../README.md)
-- [Guide du domaine](../GUIDE.md)
+- [Index du domaine](./README.md)
+- [Guide du domaine](./GUIDE.md)
 - [Annexes du domaine](./99-annexes.md)
 - [Référence des erreurs](../../../reference/errors.md)
 - [Index global](../../../README.md)
