@@ -9,7 +9,7 @@ règles métier (quota, disponibilité, retards, amendes).
 
 > Ce projet illustre du _layered_ classique (`package-by-layer` + _Service Layer
 > pattern_). Ce **n'est pas** de la Clean/Hexagonal Architecture stricte. Voir
-> [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
+> [`docs/architecture/architecture-projet.md`](docs/architecture/architecture-projet.md).
 
 ## Documentation
 
@@ -21,12 +21,13 @@ Documentation détaillée de l'API dans [`docs/`](docs/README.md) :
 
 Guides transverses :
 
-- [Gestion centralisée des erreurs](docs/guides/errors.md) et son
-  [implémentation dans le projet](docs/implementation/errors.md)
-- [Intégration Prettier](docs/guides/prettier.md) et son
-  [implémentation dans le projet](docs/implementation/prettier.md)
-- [Validation des données](docs/guides/validation.md)
-- [Guide générique d'intégration email](docs/guides/email.md)
+- [Gestion centralisée des erreurs](docs/errors/guide-gestion-erreurs-centralisee.md) et son
+  [implémentation dans le projet](docs/errors/implementation-erreurs-layered-backend.md)
+- [Intégration Prettier](docs/tooling/guide-integration-prettier.md) et son
+  [implémentation dans le projet](docs/tooling/implementation-prettier-layered-backend.md)
+- [Validation des données](docs/validation/validation-donnees.md)
+- [Guide générique d'intégration email](docs/email/guide-integration-email.md)
+- [Vue d'ensemble des routes API](docs/api/routes-api.md)
 
 ## Stack
 
@@ -116,7 +117,7 @@ lib/prisma → PostgreSQL
 | `constants/`    | Valeurs partagées (statuts HTTP, enums…).                                     |
 
 Détail complet des frontières et du sens des dépendances :
-[`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md).
+[`docs/architecture/architecture-projet.md`](docs/architecture/architecture-projet.md).
 
 ## Structure
 
@@ -127,7 +128,7 @@ Détail complet des frontières et du sens des dépendances :
 ├── server.js              # point d'entrée HTTP
 ├── src/
 │   ├── app.js             # assemblage Express
-│   ├── ARCHITECTURE.md    # (déplacé dans docs/architecture/ARCHITECTURE.md)
+│   ├── architecture-projet.md  # (déplacé dans docs/architecture/)
 │   ├── config/            # configuration validée (Joi)
 │   ├── constants/
 │   ├── errors/
