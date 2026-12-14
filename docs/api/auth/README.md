@@ -10,7 +10,7 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 - 🚀 [**GUIDE.md**](./GUIDE.md) - Démarrage, exemples curl, tests
 - 📐 [**architecture-projet.md**](../../architecture/architecture-projet.md) - Architecture en couches
-- 📝 [**CHANGELOG.md**](../../CHANGELOG.md) - Historique global des versions
+- 📝 [**CHANGELOG.md**](../../../CHANGELOG.md) - Historique global des versions
 
 ### **API**
 
