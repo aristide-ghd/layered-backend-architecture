@@ -161,9 +161,9 @@ Si une réponse touche plusieurs couches, c'est souvent le signe qu'un fichier m
 
 ## Documentation associée
 
-- [Gestion centralisée des erreurs](../guides/errors.md) et
-  [son implémentation dans le projet](../implementation/errors.md)
-- [Validation des données](../guides/validation.md)
-- [Intégration Prettier](../guides/prettier.md) et
-  [son implémentation dans le projet](../implementation/prettier.md)
-- [Guide générique d'intégration email](../guides/email.md)
+- [Gestion centralisée des erreurs](../errors/guide-gestion-erreurs-centralisee.md) et
+  [son implémentation dans le projet](../errors/implementation-erreurs-layered-backend.md)
+- [Validation des données](../validation/validation-donnees.md)
+- [Intégration Prettier](../tooling/guide-integration-prettier.md) et
+  [son implémentation dans le projet](../tooling/implementation-prettier-layered-backend.md)
+- [Guide générique d'intégration email](../email/guide-integration-email.md)
