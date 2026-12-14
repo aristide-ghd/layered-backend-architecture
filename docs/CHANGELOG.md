@@ -11,6 +11,28 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 ## Derniers ajouts (Décembre 2026)
 
+### 🛠️ Documentation transverse et outillage (14 décembre 2026)
+
+**A. Documentation**
+
+- Ajout des guides transverses : gestion centralisée des erreurs, intégration
+  Prettier, validation des données.
+- Ajout des notes d'implémentation propres au projet : erreurs et Prettier.
+- Ajout du guide générique d'intégration email (aucune implémentation email
+  dans le projet à ce jour).
+- Mise à jour de l'index `docs/README.md` et du protocole
+  `docs/internal/AI_UPDATE_PROTOCOL.md`.
+
+**B. Outillage**
+
+- Configuration Prettier alignée sur le standard des projets : `printWidth`
+  120, overrides JSON/MD/YAML/CFF.
+- Ajout de `.editorconfig` pour aligner les éditeurs.
+- Ajout de **husky** + **lint-staged** : formatage automatique des fichiers
+  stagés avant chaque commit.
+- Scripts `format` et `format:check` étendus à tout le dépôt, ajout de
+  `prepare` pour initialiser husky.
+
 ### ✅ Inscription du personnel (v0.1.0)
 
 **A. Endpoint**
