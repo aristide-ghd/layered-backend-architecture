@@ -42,9 +42,7 @@ app.use(
             if (!origin || allowedOrigins.includes(origin)) {
                 return callback(null, true);
             }
-            return callback(
-                errors.forbiddenError('Origine non autorisée par CORS.'),
-            );
+            return callback(errors.forbiddenError('Origine non autorisée par CORS.'));
         },
         credentials: true,
         allowedHeaders: ['Content-Type', 'Authorization'],

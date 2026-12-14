@@ -1,5 +1,4 @@
-const uniqueEmail = (prefix = 'test') =>
-    `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}@example.com`;
+const uniqueEmail = (prefix = 'test') => `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2)}@example.com`;
 
 const buildRegisterPayload = (overrides = {}) => ({
     name: 'Alice',

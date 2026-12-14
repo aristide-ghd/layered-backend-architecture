@@ -3,16 +3,10 @@ const request = require('supertest');
 const app = require('../../src/app');
 const repositories = require('../../src/repositories');
 const { prisma } = require('../../lib/prisma');
-const {
-    uniqueEmail,
-    buildRegisterPayload,
-} = require('../fixtures/users.fixture');
+const { uniqueEmail, buildRegisterPayload } = require('../fixtures/users.fixture');
 const { deleteUsers } = require('../helpers/db.helper');
 
-const register = (overrides = {}) =>
-    request(app)
-        .post('/api/v1/auth/register')
-        .send(buildRegisterPayload(overrides));
+const register = (overrides = {}) => request(app).post('/api/v1/auth/register').send(buildRegisterPayload(overrides));
 
 describe('API intégration (Neon dev)', () => {
     const createdIds = [];
@@ -95,9 +89,7 @@ describe('API intégration (Neon dev)', () => {
 
     it('renvoie 500 si une dépendance échoue', async () => {
         // Arrange
-        jest.spyOn(repositories, 'createUser').mockRejectedValue(
-            new Error('boom'),
-        );
+        jest.spyOn(repositories, 'createUser').mockRejectedValue(new Error('boom'));
 
         // Act
         const res = await register({ email: uniqueEmail() });

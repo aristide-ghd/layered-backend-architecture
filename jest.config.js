@@ -8,12 +8,7 @@ module.exports = {
     setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
     clearMocks: true,
     restoreMocks: true,
-    collectCoverageFrom: [
-        'src/**/*.js',
-        '!src/**/index.js',
-        '!src/**/*.routes.js',
-        '!src/config/**',
-    ],
+    collectCoverageFrom: ['src/**/*.js', '!src/**/index.js', '!src/**/*.routes.js', '!src/config/**'],
     coverageDirectory: 'coverage',
     coverageReporters: ['text', 'lcov', 'html'],
     coverageThreshold: {
