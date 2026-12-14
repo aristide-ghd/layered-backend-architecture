@@ -28,10 +28,11 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - [ ] Mettre à jour la table des matières et les statistiques de `docs/domains/<domaine>/README.md`.
 - [ ] Mettre à jour la table des matières, les statistiques et la date de `docs/README.md`.
 - [ ] Ajouter une entrée dans `docs/CHANGELOG.md`.
-- [ ] Mettre à jour `docs/architecture/ARCHITECTURE.md` si les conventions changent.
-- [ ] Mettre à jour `docs/implementation/errors.md` si un domaine, un code ou une fabrique d'erreur est ajouté.
-- [ ] Mettre à jour `docs/implementation/prettier.md` si la configuration Prettier, les scripts ou le hook changent.
-- [ ] Mettre à jour `docs/implementation/validation.md` si un validator ou une convention de validation change.
+- [ ] Mettre à jour `docs/architecture/architecture-projet.md` si les conventions changent.
+- [ ] Mettre à jour `docs/errors/implementation-erreurs-layered-backend.md` si un domaine, un code ou une fabrique d'erreur est ajouté.
+- [ ] Mettre à jour `docs/tooling/implementation-prettier-layered-backend.md` si la configuration Prettier, les scripts ou le hook changent.
+- [ ] Mettre à jour `docs/validation/validation-donnees.md` si un validator ou une convention de validation change.
+- [ ] Mettre à jour `docs/api/routes-api.md` si une route est ajoutée ou modifiée.
 - [ ] Vérifier que seules les fonctionnalités **implémentées** sont documentées.
 - [ ] Si le travail a démarré sur `develop` : créer une branche depuis `develop`, effectuer un commit par tâche réalisée, puis pousser la branche.
 
@@ -40,14 +41,17 @@ Pour chaque nouvel endpoint ou modification de contrat :
 ## 📂 Règle d'organisation
 
 - `docs/architecture/` : architecture en couches, barrels et sens des dépendances.
+- `docs/api/` : vue d'ensemble des routes implémentées (le détail reste dans `docs/domains/<domaine>/api/`).
+- `docs/email/` : guide générique d'intégration email (SRP, indépendance du fournisseur).
+- `docs/errors/` : guide générique de gestion des erreurs + note d'implémentation propre au projet.
+- `docs/tooling/` : outillage et qualité du code (guide Prettier + implémentation du projet).
+- `docs/validation/` : validation des données avec Joi (guide générique + implémentation du projet).
 - `docs/reference/` : ressources transverses destinées au consommateur de l'API (conventions, contrat d'erreur, codes partagés).
-- `docs/guides/` : guides techniques universels et indépendants du projet (erreurs, tooling, validation, email).
-- `docs/implementation/` : notes d'implémentation propres à la configuration de ce projet (erreurs, Prettier, validation).
 - `docs/domains/<domaine>/` : documentation métier par domaine.
 - `docs/internal/` : documentation interne et processus (protocole IA).
 - `docs/CHANGELOG.md` : historique global des versions.
 
-> Distinction : `docs/reference/errors.md` décrit le **contrat exposé au client** ; `docs/implementation/errors.md` décrit l'**architecture interne** du code d'erreur. Les deux doivent rester cohérents.
+> Distinction : `docs/reference/errors.md` décrit le **contrat exposé au client** ; `docs/errors/implementation-erreurs-layered-backend.md` décrit l'**architecture interne** du code d'erreur. Les deux doivent rester cohérents.
 
 ---
 
