@@ -1,6 +1,6 @@
 # 🚀 Guide — Auth
 
-[← Index du domaine](./README.md) | [Référence API →](./api/01-authentication.md)
+[← Index du domaine](./README.md) | [Référence API →](./01-authentication.md)
 
 ---
 
@@ -62,8 +62,8 @@ curl -X POST http://localhost:3000/api/v1/auth/register \
 | Email déjà utilisé | `409 EMAIL_ALREADY_EXISTS` |
 | Corps invalide     | `400 VALIDATION_ERROR`     |
 
-Détail : [annexes du domaine](./api/99-annexes.md) et
-[référence des erreurs](../../reference/errors.md).
+Détail : [annexes du domaine](./99-annexes.md) et
+[référence des erreurs](../../errors/reference-erreurs.md).
 
 ---
 
@@ -99,7 +99,7 @@ request(app)
 ## 🔗 Liens Utiles
 
 - [Index du domaine](./README.md)
-- [Référence API](./api/01-authentication.md)
+- [Référence API](./01-authentication.md)
 - [Index global](../../README.md)
 
 ---

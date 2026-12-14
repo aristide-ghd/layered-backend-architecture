@@ -9,18 +9,18 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 ### **Guides**
 
 - 🚀 [**GUIDE.md**](./GUIDE.md) - Démarrage, exemples curl, tests
-- 📐 [**ARCHITECTURE.md**](../../architecture/ARCHITECTURE.md) - Architecture en couches
-- 📝 [**CHANGELOG.md**](../../CHANGELOG.md) - Historique global des versions
+- 📐 [**architecture-projet.md**](../../architecture/architecture-projet.md) - Architecture en couches
+- 📝 [**CHANGELOG.md**](../../../CHANGELOG.md) - Historique global des versions
 
 ### **API**
 
-- 🔐 [**01-authentication.md**](./api/01-authentication.md) - Inscription (`POST /api/v1/auth/register`, 1 endpoint)
-- 📚 [**99-annexes.md**](./api/99-annexes.md) - Erreurs propres au domaine
+- 🔐 [**01-authentication.md**](./01-authentication.md) - Inscription (`POST /api/v1/auth/register`, 1 endpoint)
+- 📚 [**99-annexes.md**](./99-annexes.md) - Erreurs propres au domaine
 
 ### **Référence**
 
-- 📐 [**Conventions**](../../reference/conventions.md) - Base URL, headers, formats
-- ⚠️ [**Erreurs partagées**](../../reference/errors.md) - Enveloppe et codes communs
+- 📐 [**Conventions**](../../api/conventions.md) - Base URL, headers, formats
+- ⚠️ [**Erreurs partagées**](../../errors/reference-erreurs.md) - Enveloppe et codes communs
 
 ---
 
@@ -44,10 +44,10 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 - [Index global](../../README.md)
 - [Guide du domaine](./GUIDE.md)
-- [Documentation de l'endpoint](./api/01-authentication.md)
-- [Annexes du domaine](./api/99-annexes.md)
-- [Conventions](../../reference/conventions.md)
-- [Erreurs partagées](../../reference/errors.md)
+- [Documentation de l'endpoint](./01-authentication.md)
+- [Annexes du domaine](./99-annexes.md)
+- [Conventions](../../api/conventions.md)
+- [Erreurs partagées](../../errors/reference-erreurs.md)
 
 ---
 

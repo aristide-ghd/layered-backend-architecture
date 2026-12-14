@@ -76,7 +76,7 @@ réponse HTTP :
 
 ## 🔗 Liens Utiles
 
-- [Conventions](./conventions.md)
+- [Conventions](../api/conventions.md)
 - [Index global](../README.md)
 
 ---

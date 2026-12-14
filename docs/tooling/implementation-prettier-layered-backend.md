@@ -1,11 +1,11 @@
 # Intégration de Prettier dans layered-backend-architecture
 
-[← Guide universel](../guides/prettier.md) · [Retour au README](../../README.md)
+[← Guide universel](guide-integration-prettier.md) · [Retour au README](../../README.md)
 
 Cette note décrit l'intégration **actuelle** de Prettier dans
 layered-backend-architecture. Elle est destinée à
 l'équipe du projet et ne fait pas partie du guide générique
-[Intégrer Prettier dans un projet Node.js](../guides/prettier.md).
+[Intégrer Prettier dans un projet Node.js](guide-integration-prettier.md).
 
 ## 1. Vue d'ensemble
 

@@ -1,10 +1,10 @@
 # Implémentation de la gestion des erreurs dans layered-backend-architecture
 
-[← Guide universel](../guides/errors.md) · [Index documentation](../README.md)
+[← Guide universel](guide-gestion-erreurs-centralisee.md) · [Index documentation](../README.md)
 
 Cette note décrit l'implémentation **actuelle** de la gestion des erreurs dans ce projet. Elle est
 destinée aux développeurs du dépôt et complète le guide générique
-[Gestion centralisée des erreurs : architecture et bonnes pratiques](../guides/errors.md).
+[Gestion centralisée des erreurs : architecture et bonnes pratiques](guide-gestion-erreurs-centralisee.md).
 
 ## 1. Principes appliqués
 
@@ -265,7 +265,7 @@ exports.loanNotFoundError = (message = 'Prêt introuvable.', errorCode = ERROR_C
 
 6. Ajouter un test unitaire de la fabrique dans `tests/unit/errors/`.
 
-7. Mettre à jour `docs/reference/errors.md` avec les nouveaux codes exposés au client.
+7. Mettre à jour `docs/errors/reference-erreurs.md` avec les nouveaux codes exposés au client.
 
 ## 14. Checklist
 
@@ -276,4 +276,4 @@ exports.loanNotFoundError = (message = 'Prêt introuvable.', errorCode = ERROR_C
 - [ ] La fabrique est ajoutée au barrel `domains/index.js`.
 - [ ] `notFound` reste monté avant `errorHandler`.
 - [ ] Les tests d'erreur passent.
-- [ ] La référence client (`docs/reference/errors.md`) est à jour.
+- [ ] La référence client (`docs/errors/reference-erreurs.md`) est à jour.

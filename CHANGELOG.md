@@ -11,6 +11,24 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 
 ## Derniers ajouts (Décembre 2026)
 
+### 📂 Réorganisation des dossiers de documentation (14 décembre 2026)
+
+- Recréation des dossiers thématiques `docs/email/`, `docs/errors/`,
+  `docs/tooling/` et `docs/validation/` (guides génériques + notes
+  d'implémentation du projet), à la place des dossiers plats `docs/guides/`
+  et `docs/implementation/`.
+- Renommage de `docs/architecture/ARCHITECTURE.md` en
+  `docs/architecture/architecture-projet.md`.
+- Dossier `docs/api/` dédié à la documentation API organisée par domaine
+  (`docs/api/<domaine>/` : index, guide, sections `NN-*.md` et annexes),
+  en remplacement de l'ancien dossier `docs/domains/`.
+- Suppression du dossier `docs/reference/` : les conventions sont déplacées
+  dans `docs/api/conventions.md` et le contrat d'erreur dans
+  `docs/errors/reference-erreurs.md`.
+- Déplacement du changelog de `docs/CHANGELOG.md` vers `CHANGELOG.md` à la
+  racine du dépôt (à côté du `README.md` racine).
+- Mise à jour de l'index, des liens croisés et du protocole IA.
+
 ### 🛠️ Documentation transverse et outillage (14 décembre 2026)
 
 **A. Documentation**
@@ -21,7 +39,7 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 - Ajout du guide générique d'intégration email (aucune implémentation email
   dans le projet à ce jour).
 - Mise à jour de l'index `docs/README.md` et du protocole
-  `docs/internal/AI_UPDATE_PROTOCOL.md`.
+  `docs/internal/ai-update-protocol.md`.
 
 **B. Outillage**
 
@@ -61,7 +79,7 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
   domaine (`docs/domains/auth/`).
 - Référence endpoint et annexes (`01-authentication.md`, `99-annexes.md`).
 - Guide de démarrage (`GUIDE.md`) et protocole de mise à jour
-  (`docs/internal/AI_UPDATE_PROTOCOL.md`).
+  (`docs/internal/ai-update-protocol.md`).
 
 ---
 

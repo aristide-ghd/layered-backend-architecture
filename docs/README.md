@@ -15,27 +15,34 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 
 ### **Architecture & Domaines**
 
-- 📐 [**ARCHITECTURE.md**](./architecture/ARCHITECTURE.md) - Architecture en couches (dépendances, barrels, conventions)
-- 🔐 [**auth/**](./domains/auth/README.md) - Domaine d'authentification et inscription du personnel
-- 📝 [**CHANGELOG.md**](./CHANGELOG.md) - Historique des versions
+- 📐 [**architecture-projet.md**](./architecture/architecture-projet.md) - Architecture en couches (dépendances, barrels, conventions)
+- 🔐 [**auth/**](./api/auth/README.md) - Domaine d'authentification et inscription du personnel
+- 📝 [**CHANGELOG.md**](../CHANGELOG.md) - Historique des versions
 
-### **Guides universels**
+### **API**
 
-- ⚠️ [**Gestion des erreurs**](./guides/errors.md) - Guide générique : `AppError`, codes, normalisation, réponse HTTP
-- 🎨 [**Intégration Prettier**](./guides/prettier.md) - Guide générique : configuration, scripts, hook pre-commit
-- ✅ [**Validation des données**](./guides/validation.md) - Guide générique de validation avec Joi
-- ✉️ [**Intégration Email**](./guides/email.md) - Guide générique (architecture SRP, indépendance fournisseur)
+- 🌐 [**README.md**](./api/README.md) - Documentation API organisée par domaine (`api/<domaine>/`)
+- 📐 [**conventions.md**](./api/conventions.md) - Base URL, headers, formats, codes HTTP
 
-### **Implémentation (ce projet)**
+### **Erreurs**
 
-- 🛠️ [**Erreurs (projet)**](./implementation/errors.md) - Codes, fabriques et normalisation dans le dépôt
-- 🛠️ [**Prettier (projet)**](./implementation/prettier.md) - Configuration `.prettierrc`, husky et lint-staged
-- ✅ [**Validation (projet)**](./implementation/validation.md) - Schémas Joi, routes et tests spécifiques
+- ⚠️ [**Guide de gestion des erreurs**](./errors/guide-gestion-erreurs-centralisee.md) - Guide générique : `AppError`, codes, normalisation, réponse HTTP
+- 🛠️ [**Implémentation (projet)**](./errors/implementation-erreurs-layered-backend.md) - Codes, fabriques et middlewares dans le dépôt
+- ⚠️ [**reference-erreurs.md**](./errors/reference-erreurs.md) - Contrat exposé au client : enveloppe et codes d'erreur partagés
 
-### **Référence API**
+### **Tooling**
 
-- 📐 [**conventions.md**](./reference/conventions.md) - Base URL, headers, formats, codes HTTP
-- ⚠️ [**errors.md**](./reference/errors.md) - Enveloppe et codes d'erreur partagés
+- 🎨 [**Guide Prettier**](./tooling/guide-integration-prettier.md) - Guide générique : configuration, scripts, hook pre-commit
+- 🛠️ [**Implémentation (projet)**](./tooling/implementation-prettier-layered-backend.md) - Configuration `.prettierrc`, husky et lint-staged
+
+### **Validation**
+
+- ✅ [**Guide de validation**](./validation/guide-validation.md) - Guide générique de validation avec Joi
+- 🛠️ [**Implémentation (projet)**](./validation/validation-donnees.md) - Schémas Joi, routes et tests spécifiques
+
+### **Email**
+
+- ✉️ [**Guide d'intégration email**](./email/guide-integration-email.md) - Guide générique (architecture SRP, indépendance fournisseur)
 
 ---
 
@@ -54,21 +61,21 @@ API de gestion de prêts de bibliothèque.
 
 - **Total endpoints :** 1
 - **Domaines :** 1 (`auth`)
-- **Guides universels :** 4 (erreurs, tooling, validation, email)
-- **Notes d'implémentation :** 3 (erreurs, tooling, validation)
+- **Dossiers transverses :** 6 (`api`, `architecture`, `email`, `errors`, `tooling`, `validation`)
 - **Version actuelle :** 0.1.0 (inscription — 6 décembre 2026)
 
 ---
 
 ## 🔗 Liens Utiles
 
-- [Documentation Auth](./domains/auth/README.md)
-- [Architecture](./architecture/ARCHITECTURE.md)
-- [Conventions](./reference/conventions.md)
-- [Erreurs partagées](./reference/errors.md)
-- [Guides universels](./guides/errors.md)
-- [Notes d'implémentation](./implementation/errors.md)
-- [Changelog](./CHANGELOG.md)
+- [Documentation Auth](./api/auth/README.md)
+- [API par domaine](./api/README.md)
+- [Architecture](./architecture/architecture-projet.md)
+- [Conventions](./api/conventions.md)
+- [Erreurs partagées](./errors/reference-erreurs.md)
+- [Gestion des erreurs](./errors/guide-gestion-erreurs-centralisee.md)
+- [Validation des données](./validation/validation-donnees.md)
+- [Changelog](../CHANGELOG.md)
 
 ---
 
