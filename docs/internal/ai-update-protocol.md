@@ -4,6 +4,18 @@
 
 ---
 
+## 🌿 Workflow Git (agent IA)
+
+Si le dépôt est sur la branche `develop` et qu'une tâche doit être réalisée, l'agent IA ne travaille **jamais directement sur `develop`** :
+
+1. Créer une branche depuis `develop` (ex. `feat/…`, `fix/…`, `docs/…`, `chore/…`, avec un nom court et descriptif de la tâche).
+2. Effectuer la tâche sur cette branche.
+3. Créer **un commit par tâche réalisée** (messages conventionnels de type `type(scope): description`), sans mélanger plusieurs tâches dans un même commit.
+4. Vérifier le formatage et relancer les tests avant de committer.
+5. **Pousser** la branche sur le remote (avec `-u` à la première publication) une fois les commits de la tâche effectués.
+
+---
+
 ## ✅ Checklist
 
 Pour chaque nouvel endpoint ou modification de contrat :
@@ -21,6 +33,7 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - [ ] Mettre à jour `docs/implementation/prettier.md` si la configuration Prettier, les scripts ou le hook changent.
 - [ ] Mettre à jour `docs/implementation/validation.md` si un validator ou une convention de validation change.
 - [ ] Vérifier que seules les fonctionnalités **implémentées** sont documentées.
+- [ ] Si le travail a démarré sur `develop` : créer une branche depuis `develop`, effectuer un commit par tâche réalisée, puis pousser la branche.
 
 ---
 
