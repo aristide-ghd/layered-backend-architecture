@@ -25,6 +25,8 @@ versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
 - Suppression du dossier `docs/reference/` : les conventions sont déplacées
   dans `docs/api/conventions.md` et le contrat d'erreur dans
   `docs/errors/reference-erreurs.md`.
+- Déplacement du changelog de `docs/CHANGELOG.md` vers `CHANGELOG.md` à la
+  racine du dépôt (à côté du `README.md` racine).
 - Mise à jour de l'index, des liens croisés et du protocole IA.
 
 ### 🛠️ Documentation transverse et outillage (14 décembre 2026)

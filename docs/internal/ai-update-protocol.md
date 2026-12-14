@@ -27,7 +27,7 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - [ ] Mettre à jour les exemples dans `docs/api/<domaine>/GUIDE.md`.
 - [ ] Mettre à jour la table des matières et les statistiques de `docs/api/<domaine>/README.md`.
 - [ ] Mettre à jour la table des matières, les statistiques et la date de `docs/README.md`.
-- [ ] Ajouter une entrée dans `docs/CHANGELOG.md`.
+- [ ] Ajouter une entrée dans `CHANGELOG.md`.
 - [ ] Mettre à jour `docs/architecture/architecture-projet.md` si les conventions changent.
 - [ ] Mettre à jour `docs/errors/implementation-erreurs-layered-backend.md` si un domaine, un code ou une fabrique d'erreur est ajouté.
 - [ ] Mettre à jour `docs/tooling/implementation-prettier-layered-backend.md` si la configuration Prettier, les scripts ou le hook changent.
@@ -47,7 +47,7 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - `docs/tooling/` : outillage et qualité du code (guide Prettier + implémentation du projet).
 - `docs/validation/` : validation des données avec Joi (guide générique + implémentation du projet).
 - `docs/internal/` : documentation interne et processus (protocole IA).
-- `docs/CHANGELOG.md` : historique global des versions.
+- `CHANGELOG.md` : historique global des versions.
 
 > Distinction : `docs/errors/reference-erreurs.md` décrit le **contrat exposé au client** ; `docs/errors/implementation-erreurs-layered-backend.md` décrit l'**architecture interne** du code d'erreur. Les deux doivent rester cohérents.
 

@@ -17,7 +17,7 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 
 - 📐 [**architecture-projet.md**](./architecture/architecture-projet.md) - Architecture en couches (dépendances, barrels, conventions)
 - 🔐 [**auth/**](./api/auth/README.md) - Domaine d'authentification et inscription du personnel
-- 📝 [**CHANGELOG.md**](./CHANGELOG.md) - Historique des versions
+- 📝 [**CHANGELOG.md**](../CHANGELOG.md) - Historique des versions
 
 ### **API**
 
@@ -75,7 +75,7 @@ API de gestion de prêts de bibliothèque.
 - [Erreurs partagées](./errors/reference-erreurs.md)
 - [Gestion des erreurs](./errors/guide-gestion-erreurs-centralisee.md)
 - [Validation des données](./validation/validation-donnees.md)
-- [Changelog](./CHANGELOG.md)
+- [Changelog](../CHANGELOG.md)
 
 ---
 

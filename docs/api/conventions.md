@@ -72,7 +72,7 @@ Les erreurs sont décrites dans [errors.md](../errors/reference-erreurs.md).
 
 - [Erreurs](../errors/reference-erreurs.md)
 - [Index global](../README.md)
-- [Changelog](../CHANGELOG.md)
+- [Changelog](../../CHANGELOG.md)
 
 ---
 
