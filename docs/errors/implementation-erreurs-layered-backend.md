@@ -1,10 +1,10 @@
 # Implémentation de la gestion des erreurs dans layered-backend-architecture
 
-[← Guide universel](../guides/errors.md) · [Index documentation](../README.md)
+[← Guide universel](guide-gestion-erreurs-centralisee.md) · [Index documentation](../README.md)
 
 Cette note décrit l'implémentation **actuelle** de la gestion des erreurs dans ce projet. Elle est
 destinée aux développeurs du dépôt et complète le guide générique
-[Gestion centralisée des erreurs : architecture et bonnes pratiques](../guides/errors.md).
+[Gestion centralisée des erreurs : architecture et bonnes pratiques](guide-gestion-erreurs-centralisee.md).
 
 ## 1. Principes appliqués
 
