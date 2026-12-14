@@ -1,6 +1,6 @@
 # 🔐 Authentification
 
-[← Retour à l'index du domaine](../README.md) | [Annexes →](./99-annexes.md)
+[← Retour à l'index du domaine](./README.md) | [Annexes →](./99-annexes.md)
 
 ---
 
@@ -80,7 +80,7 @@ Crée un utilisateur (`User`) pour le personnel.
 | 400  | Validation échouée     | Corps invalide (champ manquant, email mal formé, mot de passe trop court) |
 | 409  | `EMAIL_ALREADY_EXISTS` | Email déjà utilisé                                                        |
 
-Détail : [annexes du domaine](./99-annexes.md) · [référence des erreurs](../../../reference/errors.md).
+Détail : [annexes du domaine](./99-annexes.md) · [référence des erreurs](../../errors/reference-erreurs.md).
 
 ### Notes
 
@@ -107,11 +107,11 @@ route → validator → controller → service → helper → rule → repositor
 
 ## 🔗 Liens Utiles
 
-- [Index du domaine](../README.md)
-- [Guide du domaine](../GUIDE.md)
+- [Index du domaine](./README.md)
+- [Guide du domaine](./GUIDE.md)
 - [Annexes du domaine](./99-annexes.md)
-- [Référence des erreurs](../../../reference/errors.md)
-- [Index global](../../../README.md)
+- [Référence des erreurs](../../errors/reference-erreurs.md)
+- [Index global](../../README.md)
 
 ---
 

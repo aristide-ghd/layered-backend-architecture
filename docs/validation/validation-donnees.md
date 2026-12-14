@@ -1,6 +1,6 @@
 # Implémentation de la validation des données dans layered-backend-architecture
 
-[← Guide universel](../guides/validation.md) · [Index documentation](../README.md)
+[← Guide universel](guide-validation.md) · [Index documentation](../README.md)
 
 Cette note décrit l'implémentation **actuelle** de la validation des données dans ce projet. Elle est destinée à l'équipe du projet et ne fait pas partie du guide générique.
 
