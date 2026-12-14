@@ -14,8 +14,8 @@ règles métier (quota, disponibilité, retards, amendes).
 ## Documentation
 
 Documentation détaillée de l'API dans [`docs/`](docs/README.md) :
-[domaine auth](docs/domains/auth/README.md), [guide auth](docs/domains/auth/GUIDE.md),
-[endpoint d'inscription](docs/domains/auth/api/01-authentication.md),
+[domaine auth](docs/api/auth/README.md), [guide auth](docs/api/auth/GUIDE.md),
+[endpoint d'inscription](docs/api/auth/01-authentication.md),
 [conventions](docs/reference/conventions.md), [erreurs](docs/reference/errors.md),
 [changelog](docs/CHANGELOG.md).
 
@@ -27,7 +27,7 @@ Guides transverses :
   [implémentation dans le projet](docs/tooling/implementation-prettier-layered-backend.md)
 - [Validation des données](docs/validation/validation-donnees.md)
 - [Guide générique d'intégration email](docs/email/guide-integration-email.md)
-- [Vue d'ensemble des routes API](docs/api/routes-api.md)
+- [Documentation API par domaine](docs/api/README.md)
 
 ## Stack
 
