@@ -34,6 +34,10 @@ correspondante ; ce document présente l'impact par version.
   ([docs/email/implementation-email-layered-backend.md](docs/email/implementation-email-layered-backend.md))
   et liens depuis les index ; variables `EMAIL_*` documentées dans `.env.example` et
   `.env.test.example` ; documentation auth mise à jour (envoi du code à l'inscription).
+- **[Tests]** Suite scindée en projets Jest `unit` (environnement factice sans base ni
+  `.env.test`) et `integration` (HTTP + base réelle), scripts `test:unit`,
+  `test:unit:watch` et `test:integration`, smoke tests déplacés dans
+  `tests/integration/app.routes.test.js` et `tests/README.md` actualisé.
 
 ## [0.1.0] - 2026-12-14
 
