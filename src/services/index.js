@@ -3,7 +3,9 @@
  */
 
 const authService = require('./auth.service');
+const notifications = require('./notifications');
 
 module.exports = {
     ...authService,
+    ...notifications,
 };

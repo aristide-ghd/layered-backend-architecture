@@ -4,8 +4,10 @@
 
 const passwordUtil = require('./password.util');
 const jwtUtil = require('./jwt.util');
+const escapeHtmlUtil = require('./escapeHtml.util');
 
 module.exports = {
     ...passwordUtil,
     ...jwtUtil,
+    ...escapeHtmlUtil,
 };

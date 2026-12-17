@@ -32,6 +32,40 @@ const envSchema = Joi.object({
 
     OTP_TTL_MINUTES: Joi.number().integer().min(1).default(10),
 
+    EMAIL_PROVIDER: Joi.when('NODE_ENV', {
+        is: 'test',
+        then: Joi.string().valid('smtp', 'brevo', 'fake').default('smtp'),
+        otherwise: Joi.string().valid('smtp', 'brevo').default('smtp'),
+    }),
+
+    EMAIL_FROM: Joi.string().email().required().description("Adresse d'expédition des emails"),
+
+    EMAIL_SENDER_NAME: Joi.string().trim().min(1).default('API Bibliothèque'),
+
+    EMAIL_HOST: Joi.string().trim().min(1).when('EMAIL_PROVIDER', {
+        is: 'smtp',
+        then: Joi.required(),
+    }),
+
+    EMAIL_PORT: Joi.number().integer().min(1).max(65535).default(587),
+
+    EMAIL_SECURE: Joi.boolean().default(false),
+
+    EMAIL_USER: Joi.string().trim().min(1).when('EMAIL_PROVIDER', {
+        is: 'smtp',
+        then: Joi.required(),
+    }),
+
+    EMAIL_PASS: Joi.string().min(1).when('EMAIL_PROVIDER', {
+        is: 'smtp',
+        then: Joi.required(),
+    }),
+
+    EMAIL_API_KEY: Joi.string().trim().min(1).when('EMAIL_PROVIDER', {
+        is: 'brevo',
+        then: Joi.required(),
+    }),
+
     ALLOWED_ORIGINS: Joi.string().allow('').description('Origines CORS autorisées, séparées par des virgules'),
 
     FRONTEND_URL: Joi.string().allow(''),
@@ -79,5 +113,19 @@ module.exports = {
         codeLength: envVars.OTP_CODE_LENGTH,
         maxAttempts: envVars.OTP_MAX_ATTEMPTS,
         ttlMinutes: envVars.OTP_TTL_MINUTES,
+    },
+
+    email: {
+        provider: envVars.EMAIL_PROVIDER,
+        from: envVars.EMAIL_FROM,
+        senderName: envVars.EMAIL_SENDER_NAME,
+        smtp: {
+            host: envVars.EMAIL_HOST,
+            port: envVars.EMAIL_PORT,
+            secure: envVars.EMAIL_SECURE,
+            user: envVars.EMAIL_USER,
+            pass: envVars.EMAIL_PASS,
+        },
+        apiKey: envVars.EMAIL_API_KEY,
     },
 };
