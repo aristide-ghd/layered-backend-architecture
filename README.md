@@ -61,24 +61,29 @@ Le serveur expose `GET /` (« API is running ») et monte l'API sous `/api/v1`.
 
 ## Scripts
 
-| Commande                | Description                                  |
-| ----------------------- | -------------------------------------------- |
-| `npm run dev`           | Serveur en développement (`node --watch`)    |
-| `npm start`             | Serveur en production                        |
-| `npm run build`         | `prisma generate` + `prisma migrate deploy`  |
-| `npm run db:migrate`    | Crée/applique une migration en développement |
-| `npm run db:deploy`     | Applique les migrations en attente           |
-| `npm run db:push`       | Pousse le schéma sans migration              |
-| `npm run db:studio`     | Prisma Studio                                |
-| `npm test`              | Tests Jest (`--runInBand`)                   |
-| `npm run test:watch`    | Tests en mode watch                          |
-| `npm run test:coverage` | Tests + couverture (seuil global 70 %)       |
-| `npm run test:ci`       | Tests CI (`--ci --coverage --runInBand`)     |
-| `npm run format`        | Formate tout le dépôt avec Prettier          |
-| `npm run format:check`  | Vérifie la conformité Prettier sans écrire   |
+| Commande                   | Description                                  |
+| -------------------------- | -------------------------------------------- |
+| `npm run dev`              | Serveur en développement (`node --watch`)    |
+| `npm start`                | Serveur en production                        |
+| `npm run build`            | `prisma generate` + `prisma migrate deploy`  |
+| `npm run db:migrate`       | Crée/applique une migration en développement |
+| `npm run db:deploy`        | Applique les migrations en attente           |
+| `npm run db:push`          | Pousse le schéma sans migration              |
+| `npm run db:studio`        | Prisma Studio                                |
+| `npm test`                 | Suite complète Jest (`--runInBand`)          |
+| `npm run test:unit`        | Tests unitaires seuls (sans base ni réseau)  |
+| `npm run test:unit:watch`  | Tests unitaires en mode watch                |
+| `npm run test:integration` | Tests d'intégration HTTP et base             |
+| `npm run test:watch`       | Suite complète en mode watch                 |
+| `npm run test:coverage`    | Tests + couverture (seuil global 70 %)       |
+| `npm run test:ci`          | Tests CI (`--ci --coverage --runInBand`)     |
+| `npm run format`           | Formate tout le dépôt avec Prettier          |
+| `npm run format:check`     | Vérifie la conformité Prettier sans écrire   |
 
 Le rapport de couverture HTML est généré dans `coverage/lcov-report/index.html`
-par `npm run test:coverage`.
+par `npm run test:coverage`. L'organisation des tests (projets Jest `unit` et
+`integration`, environnements et conventions) est détaillée dans
+[`tests/README.md`](tests/README.md).
 
 Avant chaque commit, **husky** exécute **lint-staged**, qui formate avec Prettier
 les fichiers JavaScript, JSON, Markdown, HTML et CSS stagés.
@@ -146,7 +151,7 @@ Détail complet des frontières et du sens des dépendances :
 │   ├── validators/        # (à implémenter)
 │   ├── integrations/      # (à implémenter)
 │   └── utils/
-└── tests/                 # fixtures, unit, integration
+└── tests/                 # fixtures, fakes, unit, integration
 ```
 
 ## Statut

@@ -1,13 +1,11 @@
 /**
- * Configuration de Jest pour les tests.
+ * Configuration racine de Jest pour les tests.
+ *
+ * Les projets `unit` et `integration` sont définis dans leurs fichiers dédiés.
+ * La couverture et ses seuils s'appliquent à l'ensemble de la suite.
  */
 module.exports = {
-    testEnvironment: 'node',
-    roots: ['<rootDir>/tests'],
-    testMatch: ['**/*.test.js', '**/*.spec.js'],
-    setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
-    clearMocks: true,
-    restoreMocks: true,
+    projects: ['<rootDir>/jest.config.unit.js', '<rootDir>/jest.config.integration.js'],
     collectCoverageFrom: ['src/**/*.js', '!src/**/index.js', '!src/**/*.routes.js', '!src/config/**'],
     coverageDirectory: 'coverage',
     coverageReporters: ['text', 'lcov', 'html'],
@@ -19,6 +17,4 @@ module.exports = {
             statements: 70,
         },
     },
-    testTimeout: 30000,
-    verbose: true,
 };
