@@ -45,6 +45,11 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 - ✉️ [**Guide d'intégration email**](./email/guide-integration-email.md) - Guide générique (architecture SRP, indépendance fournisseur)
 - 🛠️ [**Implémentation (projet)**](./email/implementation-email-layered-backend.md) - Configuration `EMAIL_*`, providers SMTP/Brevo, mailer, templates et notifier
 
+### **Tests**
+
+- 🧪 [**Guide d'intégration Jest**](./testing/guide-integration-jest.md) - Guide générique : architecture des tests, configuration Jest, environnements, scripts et CI
+- 🛠️ [**Implémentation (projet)**](./testing/implementation-jest-layered-backend.md) - Projets `unit`/`integration`, setups, fake provider et couverture
+
 ### **Processus**
 
 - 🤖 [**Protocole IA**](./internal/ai-update-protocol.md) - Workflow Git, intégration et release, conventions de commits, règles du changelog et checklists
@@ -66,8 +71,7 @@ API de gestion de prêts de bibliothèque.
 
 - **Total endpoints :** 1
 - **Domaines :** 1 (`auth`)
-- **Dossiers transverses :** 7 (`api`, `architecture`, `email`, `errors`, `internal`, `tooling`, `validation`)
-- **Version actuelle :** 0.1.0 (inscription — 6 décembre 2026)
+- **Dossiers transverses :** 8 (`api`, `architecture`, `email`, `errors`, `internal`, `testing`, `tooling`, `validation`)
 
 ---
 
@@ -80,10 +84,11 @@ API de gestion de prêts de bibliothèque.
 - [Erreurs partagées](./errors/reference-erreurs.md)
 - [Gestion des erreurs](./errors/guide-gestion-erreurs-centralisee.md)
 - [Validation des données](./validation/validation-donnees.md)
+- [Tests Jest](./testing/guide-integration-jest.md) et leur
+  [implémentation dans le projet](./testing/implementation-jest-layered-backend.md)
 - [Protocole IA](./internal/ai-update-protocol.md)
 - [Changelog](../CHANGELOG.md)
 
 ---
 
 **Dernière mise à jour** : 17 décembre 2026
-**Version** : 0.1.0

@@ -29,7 +29,8 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 - **Modèle** : `User` — personnel de la bibliothèque (`ADMIN`, `LIBRARIAN`).
 - **Endpoint implémenté** : `POST /api/v1/auth/register`.
 - **Sécurité** : mot de passe haché avec **argon2**, projection publique sans `passwordHash`.
-- **À venir** : connexion, session JWT, vérification d'email.
+- **Vérification email** : un code OTP `EMAIL_VERIFICATION` est généré, haché et envoyé par email à l'inscription ; l'endpoint de vérification reste à venir.
+- **À venir** : connexion, session JWT, endpoint de vérification d'email.
 
 ---
 
@@ -51,4 +52,4 @@ Inscription et authentification du personnel de la bibliothèque (modèle `User`
 
 ---
 
-**Dernière mise à jour** : 6 décembre 2026
+**Dernière mise à jour** : 17 décembre 2026

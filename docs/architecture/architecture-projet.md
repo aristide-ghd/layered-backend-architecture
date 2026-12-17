@@ -168,3 +168,5 @@ Si une réponse touche plusieurs couches, c'est souvent le signe qu'un fichier m
   [son implémentation dans le projet](../tooling/implementation-prettier-layered-backend.md)
 - [Guide générique d'intégration email](../email/guide-integration-email.md) et son
   [implémentation dans le projet](../email/implementation-email-layered-backend.md)
+- [Guide générique d'intégration Jest](../testing/guide-integration-jest.md) et son
+  [implémentation dans le projet](../testing/implementation-jest-layered-backend.md)

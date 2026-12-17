@@ -38,4 +38,4 @@ Voir les [conventions de l'API](../../api/conventions.md).
 
 ---
 
-**Dernière mise à jour** : 6 décembre 2026
+**Dernière mise à jour** : 17 décembre 2026
