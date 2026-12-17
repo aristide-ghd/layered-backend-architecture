@@ -11,6 +11,15 @@ const ENV_KEYS = [
     'OTP_CODE_LENGTH',
     'OTP_MAX_ATTEMPTS',
     'OTP_TTL_MINUTES',
+    'EMAIL_PROVIDER',
+    'EMAIL_FROM',
+    'EMAIL_SENDER_NAME',
+    'EMAIL_HOST',
+    'EMAIL_PORT',
+    'EMAIL_SECURE',
+    'EMAIL_USER',
+    'EMAIL_PASS',
+    'EMAIL_API_KEY',
     'ALLOWED_ORIGINS',
     'FRONTEND_URL',
     'BACKEND_URL',
@@ -20,6 +29,10 @@ const baseEnv = () => ({
     DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
     JWT_ACCESS_SECRET: 'a'.repeat(32),
     JWT_REFRESH_SECRET: 'b'.repeat(32),
+    EMAIL_FROM: 'contact@example.com',
+    EMAIL_HOST: 'smtp.example.com',
+    EMAIL_USER: 'contact@example.com',
+    EMAIL_PASS: 'secret',
 });
 
 const loadConfig = () => {
@@ -75,6 +88,19 @@ describe('config/env', () => {
             maxAttempts: 5,
             ttlMinutes: 10,
         });
+        expect(config.email).toEqual({
+            provider: 'smtp',
+            from: 'contact@example.com',
+            senderName: 'API Bibliothèque',
+            smtp: {
+                host: 'smtp.example.com',
+                port: 587,
+                secure: false,
+                user: 'contact@example.com',
+                pass: 'secret',
+            },
+            apiKey: undefined,
+        });
     });
 
     it('échoue si DATABASE_URL est absent', () => {
@@ -115,5 +141,81 @@ describe('config/env', () => {
 
         // Act & Assert
         expect(() => loadConfig()).toThrow(/OTP_CODE_LENGTH/);
+    });
+
+    it('valide la configuration Brevo sans exiger les variables SMTP', () => {
+        // Arrange
+        process.env.EMAIL_PROVIDER = 'brevo';
+        process.env.EMAIL_API_KEY = 'brevo-key';
+        delete process.env.EMAIL_HOST;
+        delete process.env.EMAIL_USER;
+        delete process.env.EMAIL_PASS;
+
+        // Act
+        const config = loadConfig();
+
+        // Assert
+        expect(config.email.provider).toBe('brevo');
+        expect(config.email.apiKey).toBe('brevo-key');
+        expect(config.email.smtp.host).toBeUndefined();
+    });
+
+    it('échoue si le provider Brevo est sans clé API', () => {
+        // Arrange
+        process.env.EMAIL_PROVIDER = 'brevo';
+        delete process.env.EMAIL_API_KEY;
+
+        // Act & Assert
+        expect(() => loadConfig()).toThrow(/EMAIL_API_KEY/);
+    });
+
+    it('échoue si le provider SMTP est sans hôte', () => {
+        // Arrange
+        delete process.env.EMAIL_HOST;
+
+        // Act & Assert
+        expect(() => loadConfig()).toThrow(/EMAIL_HOST/);
+    });
+
+    it('échoue si EMAIL_FROM est absent', () => {
+        // Arrange
+        delete process.env.EMAIL_FROM;
+
+        // Act & Assert
+        expect(() => loadConfig()).toThrow(/EMAIL_FROM/);
+    });
+
+    it('accepte le provider fake uniquement en test', () => {
+        // Arrange
+        process.env.NODE_ENV = 'test';
+        process.env.EMAIL_PROVIDER = 'fake';
+        delete process.env.EMAIL_HOST;
+        delete process.env.EMAIL_USER;
+        delete process.env.EMAIL_PASS;
+
+        // Act
+        const config = loadConfig();
+
+        // Assert
+        expect(config.email.provider).toBe('fake');
+    });
+
+    it('refuse le provider fake hors test', () => {
+        // Arrange
+        process.env.EMAIL_PROVIDER = 'fake';
+
+        // Act & Assert
+        expect(() => loadConfig()).toThrow(/EMAIL_PROVIDER/);
+    });
+
+    it('convertit EMAIL_SECURE en booléen', () => {
+        // Arrange
+        process.env.EMAIL_SECURE = 'true';
+
+        // Act
+        const config = loadConfig();
+
+        // Assert
+        expect(config.email.smtp.secure).toBe(true);
     });
 });
