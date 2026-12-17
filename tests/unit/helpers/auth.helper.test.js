@@ -4,10 +4,12 @@ const utils = require('../../../src/utils');
 const builders = require('../../../src/builders');
 const views = require('../../../src/views');
 const errors = require('../../../src/errors');
+const config = require('../../../src/config');
 const { buildRegisterPayload } = require('../../fixtures/users.fixture');
 
 describe('helpers/auth.helper', () => {
     afterEach(() => {
+        jest.useRealTimers();
         jest.restoreAllMocks();
     });
 
@@ -51,5 +53,40 @@ describe('helpers/auth.helper', () => {
         // Assert
         await expect(promise).rejects.toBeInstanceOf(errors.AppError);
         expect(hash).not.toHaveBeenCalled();
+    });
+
+    it('génère, hache et persiste un code de vérification email', async () => {
+        // Arrange
+        jest.useFakeTimers().setSystemTime(new Date('2026-12-17T12:00:00.000Z'));
+        const user = { id: 'user-1' };
+        const expiresAt = new Date('2026-12-17T12:10:00.000Z');
+        const payload = {
+            userId: 'user-1',
+            codeHash: 'otp-hash',
+            purpose: 'EMAIL_VERIFICATION',
+            expiresAt,
+        };
+        const generate = jest.spyOn(utils, 'generateOtpCode').mockReturnValue('001234');
+        const hash = jest.spyOn(utils, 'hashOtpCode').mockResolvedValue('otp-hash');
+        const build = jest.spyOn(builders, 'buildOtpCodeCreatePayload').mockReturnValue(payload);
+        const create = jest.spyOn(repositories, 'createOtpCode').mockResolvedValue({ id: 'otp-1' });
+
+        // Act
+        const result = await helpers.createEmailVerificationCode({ user });
+
+        // Assert
+        expect(generate).toHaveBeenCalledWith(config.otp.codeLength);
+        expect(hash).toHaveBeenCalledWith('001234');
+        expect(build).toHaveBeenCalledWith({
+            userId: 'user-1',
+            codeHash: 'otp-hash',
+            purpose: 'EMAIL_VERIFICATION',
+            expiresAt,
+        });
+        expect(create).toHaveBeenCalledWith(payload);
+        expect(result).toEqual({
+            code: '001234',
+            expiresInMinutes: config.otp.ttlMinutes,
+        });
     });
 });

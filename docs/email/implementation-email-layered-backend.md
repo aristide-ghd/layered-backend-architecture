@@ -3,8 +3,8 @@
 [← Guide générique](guide-integration-email.md) · [Index documentation](../README.md)
 
 Cette note décrit l'implémentation **actuelle** de l'intégration email dans ce projet. Elle
-complète le guide générique et ne couvre pas encore le branchement du code de vérification
-dans l'inscription (OTP/register).
+complète le guide générique et couvre le branchement du code de vérification dans
+l'inscription (sans la route de vérification, encore à venir).
 
 ## 1. Principes appliqués
 
@@ -124,9 +124,23 @@ d'envoi ne doit pas annuler une écriture déjà persistée (voir guide, anti-pa
   sous `tests/unit/integrations/` et `tests/unit/services/notifications/`.
 - `.env.test.example` configure `EMAIL_PROVIDER=fake` pour éviter tout envoi réel.
 
-## 8. Suite prévue
+## 8. Branchement à l'inscription
 
-Le branchement dans l'inscription reste à faire : génération et hachage du code OTP,
-persistance dans `OtpCode`, puis appel de `notifyEmailVerificationCode` depuis le service
-d'authentification après création de l'utilisateur. Le contrat HTTP de `register` restera
-inchangé (aucun champ supplémentaire dans la réponse).
+Lors de `POST /api/v1/auth/register`, le service d'authentification enchaîne :
+
+1. `helpers.prepareRegistration(data)` — vérifie l'email, hache le mot de passe et assemble
+   le payload utilisateur.
+2. `repositories.createUser(...)` — crée l'utilisateur et renvoie sa projection publique.
+3. `helpers.createEmailVerificationCode({ user })` — génère un code via
+   `utils.generateOtpCode`, le hache avec argon2 (`utils.hashOtpCode`), calcule `expiresAt`
+   à partir de `OTP_TTL_MINUTES` et persiste un `OtpCode` (`purpose: EMAIL_VERIFICATION`,
+   `attempts: 0`). Le code en clair n'est jamais stocké.
+4. `notifications.notifyEmailVerificationCode({ user, code, expiresInMinutes })` — rend le
+   template et appelle `sendEmail` via le provider configuré.
+
+En cas d'échec d'envoi, le mailer journalise et retourne `false` : la réponse `201` et le
+compte créé restent inchangés. Le contrat HTTP de `register` n'expose aucun champ
+supplémentaire.
+
+Reste à implémenter : l'endpoint de vérification du code (comparaison avec `codeHash`,
+gestion de `attempts`, `expiresAt` et `consumedAt`).
