@@ -15,8 +15,10 @@ correspondante ; ce document présente l'impact par version.
 - **[Email]** Intégration email indépendante du fournisseur : configuration `EMAIL_*` validée,
   providers SMTP (Nodemailer) et Brevo (API HTTP), mailer avec fake provider de test, layout et
   template HTML du code de vérification.
-- **[Email]** Notifier `notifyEmailVerificationCode` prêt à être appelé par le service
-  d'inscription (branchement OTP/register à venir).
+- **[Email]** Notifier `notifyEmailVerificationCode` : choix du destinataire, du sujet et du
+  template, branché dans l'inscription.
+- **[API]** Inscription : génération et persistance d'un code `EMAIL_VERIFICATION` haché avec
+  argon2 (TTL `OTP_TTL_MINUTES`), puis envoi du code par email ; réponse `201` inchangée.
 
 ### Modifié
 
@@ -31,7 +33,7 @@ correspondante ; ce document présente l'impact par version.
 - **[Docs]** Note d'implémentation email
   ([docs/email/implementation-email-layered-backend.md](docs/email/implementation-email-layered-backend.md))
   et liens depuis les index ; variables `EMAIL_*` documentées dans `.env.example` et
-  `.env.test.example`.
+  `.env.test.example` ; documentation auth mise à jour (envoi du code à l'inscription).
 
 ## [0.1.0] - 2026-12-14
 

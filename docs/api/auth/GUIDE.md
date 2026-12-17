@@ -9,6 +9,7 @@
 - Node.js >= 22
 - Une base PostgreSQL accessible (`DATABASE_URL`)
 - `JWT_SECRET` (>= 32 caractères), validé au démarrage
+- La configuration email validée (`EMAIL_*`) pour l'envoi du code de vérification
 
 ---
 
@@ -53,6 +54,10 @@ curl -X POST http://localhost:3000/api/v1/auth/register \
 }
 ```
 
+Un code de vérification est envoyé par email à l'adresse inscrite (longueur et durée de
+validité configurées par `OTP_CODE_LENGTH` et `OTP_TTL_MINUTES`). La réponse HTTP reste
+inchangée.
+
 ---
 
 ## Cas d'erreur
@@ -92,7 +97,8 @@ request(app)
 ## Étapes suivantes
 
 - Connexion et session JWT (à venir).
-- Vérification d'email (à venir).
+- Vérification d'email : l'envoi du code à l'inscription est implémenté ; l'endpoint de
+  vérification reste à venir.
 
 ---
 
@@ -104,4 +110,4 @@ request(app)
 
 ---
 
-**Dernière mise à jour** : 6 décembre 2026
+**Dernière mise à jour** : 17 décembre 2026

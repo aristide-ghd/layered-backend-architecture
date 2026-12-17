@@ -85,6 +85,10 @@ Détail : [annexes du domaine](./99-annexes.md) · [référence des erreurs](../
 ### Notes
 
 - Le mot de passe (`passwordHash`) n'est jamais renvoyé.
+- Un code OTP `EMAIL_VERIFICATION` est généré, haché avec argon2 et stocké dans
+  `OtpCode` ; le code en clair est envoyé par email via le notifier de vérification.
+- Si l'envoi de l'email échoue, l'échec est journalisé et la création du compte reste
+  effective ; le contrat de réponse est inchangé.
 - L'inscription ne délivre aucun token : la connexion sera ajoutée ultérieurement.
 - La réponse utilise `USER_PUBLIC_VIEW`.
 
@@ -94,14 +98,19 @@ Détail : [annexes du domaine](./99-annexes.md) · [référence des erreurs](../
 
 ```text
 route → validator → controller → service → helper → rule → repository → Prisma
+                                             └→ notifier → mailer → provider email
 ```
 
 1. **validator** valide la forme (`name`, `email`, `password`).
 2. **controller** lit le corps et appelle le service.
-3. **service** enchaîne préparation et création.
-4. **helper** vérifie l'email, hache le mot de passe et assemble le payload.
+3. **service** enchaîne préparation, création de l'utilisateur, création du code de
+   vérification puis envoi de l'email.
+4. **helper** vérifie l'email, hache le mot de passe et assemble le payload ; puis génère,
+   hache (argon2) et persiste le code OTP avec son expiration.
 5. **rule** lève `EMAIL_ALREADY_EXISTS` si l'email est pris.
-6. **repository** crée l'utilisateur via Prisma avec la projection publique.
+6. **repository** crée l'utilisateur puis le code `OtpCode` via Prisma.
+7. **notifier** choisit destinataire, sujet et template ; le mailer envoie via le provider
+   configuré (`smtp` ou `brevo`).
 
 ---
 
@@ -115,4 +124,4 @@ route → validator → controller → service → helper → rule → repositor
 
 ---
 
-**Dernière mise à jour** : 6 décembre 2026
+**Dernière mise à jour** : 17 décembre 2026
