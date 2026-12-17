@@ -8,7 +8,7 @@
 
 - Node.js >= 22
 - Une base PostgreSQL accessible (`DATABASE_URL`)
-- `JWT_SECRET` (>= 32 caractères), validé au démarrage
+- `JWT_ACCESS_SECRET` et `JWT_REFRESH_SECRET` (>= 32 caractères chacun), validés au démarrage
 - La configuration email validée (`EMAIL_*`) pour l'envoi du code de vérification
 
 ---

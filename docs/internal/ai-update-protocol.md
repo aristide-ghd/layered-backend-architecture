@@ -219,6 +219,7 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - [ ] Mettre à jour `docs/architecture/architecture-projet.md` si les conventions changent.
 - [ ] Mettre à jour `docs/errors/implementation-erreurs-layered-backend.md` si un domaine, un code ou une fabrique d'erreur est ajouté.
 - [ ] Mettre à jour `docs/tooling/implementation-prettier-layered-backend.md` si la configuration Prettier, les scripts ou le hook changent.
+- [ ] Mettre à jour `docs/testing/implementation-jest-layered-backend.md` si la configuration Jest, les scripts, les setups ou la couverture changent.
 - [ ] Mettre à jour `docs/validation/validation-donnees.md` si un validator ou une convention de validation change.
 - [ ] Mettre à jour `docs/api/README.md` (index des domaines) si un domaine est ajouté.
 - [ ] Vérifier que seules les fonctionnalités **implémentées** sont documentées.
@@ -233,6 +234,7 @@ Pour chaque nouvel endpoint ou modification de contrat :
 - `docs/email/` : guide générique d'intégration email (SRP, indépendance du fournisseur).
 - `docs/errors/` : guide générique de gestion des erreurs, contrat d'erreur exposé au client (`reference-erreurs.md`) et note d'implémentation propre au projet.
 - `docs/tooling/` : outillage et qualité du code (guide Prettier + implémentation du projet).
+- `docs/testing/` : architecture des tests et intégration Jest (guide générique + implémentation du projet).
 - `docs/validation/` : validation des données avec Joi (guide générique + implémentation du projet).
 - `docs/internal/` : documentation interne et processus (protocole IA).
 - `CHANGELOG.md` : historique des versions publiées (Keep a Changelog).
