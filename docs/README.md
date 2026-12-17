@@ -67,7 +67,6 @@ API de gestion de prêts de bibliothèque.
 - **Total endpoints :** 1
 - **Domaines :** 1 (`auth`)
 - **Dossiers transverses :** 7 (`api`, `architecture`, `email`, `errors`, `internal`, `tooling`, `validation`)
-- **Version actuelle :** 0.1.0 (inscription — 6 décembre 2026)
 
 ---
 
@@ -86,4 +85,3 @@ API de gestion de prêts de bibliothèque.
 ---
 
 **Dernière mise à jour** : 17 décembre 2026
-**Version** : 0.1.0

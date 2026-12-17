@@ -47,7 +47,7 @@ Guides transverses :
 ## Démarrage
 
 ```bash
-cp .env.example .env      # renseigner DATABASE_URL et JWT_SECRET
+cp .env.example .env      # renseigner DATABASE_URL, JWT_ACCESS_SECRET et JWT_REFRESH_SECRET
 docker compose up -d      # PostgreSQL local (optionnel si base distante type Neon)
 npm install               # génère aussi le client Prisma (postinstall)
 npm run db:migrate        # crée/applique la première migration
@@ -135,28 +135,30 @@ Détail complet des frontières et du sens des dépendances :
 ├── server.js              # point d'entrée HTTP
 ├── src/
 │   ├── app.js             # assemblage Express
-│   ├── architecture-projet.md  # (déplacé dans docs/architecture/)
 │   ├── config/            # configuration validée (Joi)
 │   ├── constants/
 │   ├── errors/
 │   ├── middlewares/
 │   ├── routes/
-│   ├── controllers/       # (à implémenter)
-│   ├── services/          # (à implémenter)
-│   ├── repositories/      # (à implémenter)
-│   ├── rules/             # (à implémenter)
-│   ├── helpers/           # (à implémenter)
-│   ├── builders/          # (à implémenter)
+│   ├── controllers/       # adaptation HTTP
+│   ├── services/          # orchestration et notifiers
+│   ├── repositories/      # accès Prisma
+│   ├── rules/
+│   ├── helpers/
+│   ├── builders/
 │   ├── views/             # projections de lecture (select)
-│   ├── validators/        # (à implémenter)
-│   ├── integrations/      # (à implémenter)
+│   ├── validators/
+│   ├── integrations/      # providers email et templates
 │   └── utils/
 └── tests/                 # fixtures, fakes, unit, integration
 ```
 
 ## Statut
 
-Socle en place : configuration, gestion centralisée des erreurs, middlewares
-transverses, schéma Prisma. Les couches métier (`controllers`, `services`,
-`repositories`, `rules`, `helpers`, `builders`, `validators`) seront remplies
-tranche par tranche, en commençant par `loans`.
+Socle en place : configuration validée, gestion centralisée des erreurs,
+middlewares transverses et schéma Prisma.
+
+Le domaine `auth` est en cours : inscription (`POST /api/v1/auth/register`) avec
+hachage argon2, génération et persistance du code OTP, puis envoi par email.
+À venir : connexion et session JWT, endpoint de vérification d'email ; les autres
+domaines (`books`, `members`, `loans`) restent à implémenter.
