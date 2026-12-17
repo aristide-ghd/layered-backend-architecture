@@ -166,4 +166,5 @@ Si une réponse touche plusieurs couches, c'est souvent le signe qu'un fichier m
 - [Validation des données](../validation/validation-donnees.md)
 - [Intégration Prettier](../tooling/guide-integration-prettier.md) et
   [son implémentation dans le projet](../tooling/implementation-prettier-layered-backend.md)
-- [Guide générique d'intégration email](../email/guide-integration-email.md)
+- [Guide générique d'intégration email](../email/guide-integration-email.md) et son
+  [implémentation dans le projet](../email/implementation-email-layered-backend.md)

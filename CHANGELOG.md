@@ -10,6 +10,14 @@ correspondante ; ce document présente l'impact par version.
 
 ## [Non publié]
 
+### Ajouté
+
+- **[Email]** Intégration email indépendante du fournisseur : configuration `EMAIL_*` validée,
+  providers SMTP (Nodemailer) et Brevo (API HTTP), mailer avec fake provider de test, layout et
+  template HTML du code de vérification.
+- **[Email]** Notifier `notifyEmailVerificationCode` prêt à être appelé par le service
+  d'inscription (branchement OTP/register à venir).
+
 ### Modifié
 
 - **[Docs]** Protocole IA ([docs/internal/ai-update-protocol.md](docs/internal/ai-update-protocol.md))
@@ -20,6 +28,10 @@ correspondante ; ce document présente l'impact par version.
   liens de comparaison).
 - **[Docs]** Index `docs/README.md` : ajout du dossier transverse `internal` dans la table des
   matières et les statistiques ; lien vers le protocole ajouté dans le `README.md` racine.
+- **[Docs]** Note d'implémentation email
+  ([docs/email/implementation-email-layered-backend.md](docs/email/implementation-email-layered-backend.md))
+  et liens depuis les index ; variables `EMAIL_*` documentées dans `.env.example` et
+  `.env.test.example`.
 
 ## [0.1.0] - 2026-12-14
 
