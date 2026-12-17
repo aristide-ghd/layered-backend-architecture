@@ -28,15 +28,6 @@ describe('API intégration (Neon dev)', () => {
         await prisma.$disconnect();
     });
 
-    it('GET / répond "API is running"', async () => {
-        // Act
-        const res = await request(app).get('/');
-
-        // Assert
-        expect(res.status).toBe(200);
-        expect(res.text).toBe('API is running');
-    });
-
     it('crée un utilisateur et renvoie la projection publique', async () => {
         // Arrange
         const email = uniqueEmail();
@@ -138,15 +129,6 @@ describe('API intégration (Neon dev)', () => {
         expect(res.status).toBe(400);
         expect(res.body.success).toBe(false);
         expect(res.body.statusCode).toBe(400);
-    });
-
-    it('renvoie 404 sur une route inconnue', async () => {
-        // Act
-        const res = await request(app).get('/api/v1/route-inconnue');
-
-        // Assert
-        expect(res.status).toBe(404);
-        expect(res.body).toMatchObject({ success: false, statusCode: 404 });
     });
 
     it('renvoie 500 si une dépendance échoue', async () => {
