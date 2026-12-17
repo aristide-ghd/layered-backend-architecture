@@ -1,96 +1,60 @@
 # 📝 Changelog — API Bibliothèque
 
-**Date** : 6 décembre 2026
+Toutes les modifications notables de ce projet sont consignées dans ce fichier.
 
-Toutes les évolutions notables du projet sont documentées ici.
+Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
+versionnage suit [Semantic Versioning](https://semver.org/lang/fr/). Chaque version
+publiée est identifiée par un tag Git `vX.Y.Z` et une GitHub Release. Le détail technique
+de chaque tâche (fichiers, décisions, vérifications) est décrit dans la Pull Request
+correspondante ; ce document présente l'impact par version.
 
-Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et
-versionnement sémantique ([SemVer](https://semver.org/lang/fr/)).
+## [Non publié]
 
----
+### Modifié
 
-## Derniers ajouts (Décembre 2026)
+- **[Docs]** Protocole IA ([docs/internal/ai-update-protocol.md](docs/internal/ai-update-protocol.md))
+  aligné sur celui de `ma_caisse_backend` : workflow Git et intégration locale `develop → staging → main`
+  soumise à confirmation, convention de commits, règles du changelog, SemVer et tags, checklist de
+  release et règle d'organisation de `docs/`.
+- **[Docs]** `CHANGELOG.md` migré au format Keep a Changelog (`[Non publié]`, versions datées,
+  liens de comparaison).
+- **[Docs]** Index `docs/README.md` : ajout du dossier transverse `internal` dans la table des
+  matières et les statistiques ; lien vers le protocole ajouté dans le `README.md` racine.
 
-### 📂 Réorganisation des dossiers de documentation (14 décembre 2026)
+## [0.1.0] - 2026-12-14
 
-- Recréation des dossiers thématiques `docs/email/`, `docs/errors/`,
-  `docs/tooling/` et `docs/validation/` (guides génériques + notes
-  d'implémentation du projet), à la place des dossiers plats `docs/guides/`
-  et `docs/implementation/`.
-- Renommage de `docs/architecture/ARCHITECTURE.md` en
-  `docs/architecture/architecture-projet.md`.
-- Dossier `docs/api/` dédié à la documentation API organisée par domaine
-  (`docs/api/<domaine>/` : index, guide, sections `NN-*.md` et annexes),
-  en remplacement de l'ancien dossier `docs/domains/`.
-- Suppression du dossier `docs/reference/` : les conventions sont déplacées
-  dans `docs/api/conventions.md` et le contrat d'erreur dans
-  `docs/errors/reference-erreurs.md`.
-- Déplacement du changelog de `docs/CHANGELOG.md` vers `CHANGELOG.md` à la
-  racine du dépôt (à côté du `README.md` racine).
-- Mise à jour de l'index, des liens croisés et du protocole IA.
+### Ajouté
 
-### 🛠️ Documentation transverse et outillage (14 décembre 2026)
+- **[API]** Inscription du personnel : `POST /api/v1/auth/register` — création d'un compte `User`.
+- **[Validation]** Validation Joi : `name` (2–100), `email` (normalisé), `password` (min 8).
+- **[API]** Réponse `201` avec projection publique (sans `passwordHash`).
+- **[Sécurité]** Hash **argon2** (`password.util.js`), unicité de l'email (contrainte `@unique` +
+  règle applicative), rôle `LIBRARIAN` par défaut.
+- **[Architecture]** Socle en couches : routes, middlewares, controllers, services, repositories,
+  rules, helpers, builders, validators, views ; barrels par couche (imports via les barrels) ;
+  configuration validée avec Joi ; gestion centralisée des erreurs ; Prettier pour le formatage.
+- **[Docs]** Guides transverses : gestion centralisée des erreurs, intégration Prettier, validation
+  des données ; notes d'implémentation du projet (erreurs et Prettier) ; guide générique
+  d'intégration email.
+- **[Docs]** Documentation API par domaine (`docs/api/auth/` : index, `GUIDE.md`, section
+  `01-authentication.md` et annexes `99-annexes.md`).
+- **[Tooling]** Prettier aligné sur le standard des projets (`printWidth` 120, overrides
+  JSON/MD/YAML/CFF), `.editorconfig`, **husky** + **lint-staged** (formatage des fichiers stagés
+  avant chaque commit), scripts `format` et `format:check` étendus à tout le dépôt.
 
-**A. Documentation**
+### Modifié
 
-- Ajout des guides transverses : gestion centralisée des erreurs, intégration
-  Prettier, validation des données.
-- Ajout des notes d'implémentation propres au projet : erreurs et Prettier.
-- Ajout du guide générique d'intégration email (aucune implémentation email
-  dans le projet à ce jour).
-- Mise à jour de l'index `docs/README.md` et du protocole
-  `docs/internal/ai-update-protocol.md`.
+- **[Docs]** Réorganisation de la documentation : dossiers thématiques `docs/email/`,
+  `docs/errors/`, `docs/tooling/` et `docs/validation/` ; renommage de
+  `docs/architecture/ARCHITECTURE.md` en `docs/architecture/architecture-projet.md` ; dossier
+  `docs/api/` dédié à la documentation par domaine ; déplacement du changelog à la racine du dépôt
+  (`CHANGELOG.md`).
 
-**B. Outillage**
+### Supprimé
 
-- Configuration Prettier alignée sur le standard des projets : `printWidth`
-  120, overrides JSON/MD/YAML/CFF.
-- Ajout de `.editorconfig` pour aligner les éditeurs.
-- Ajout de **husky** + **lint-staged** : formatage automatique des fichiers
-  stagés avant chaque commit.
-- Scripts `format` et `format:check` étendus à tout le dépôt, ajout de
-  `prepare` pour initialiser husky.
+- **[Docs]** Dossiers `docs/guides/`, `docs/implementation/`, `docs/domains/` et `docs/reference/`
+  remplacés par la nouvelle organisation (`docs/api/conventions.md`,
+  `docs/errors/reference-erreurs.md`).
 
-### ✅ Inscription du personnel (v0.1.0)
-
-**A. Endpoint**
-
-- `POST /api/v1/auth/register` — création d'un compte `User`.
-- Validation Joi : `name` (2–100), `email` (normalisé), `password` (min 8).
-- Réponse `201` avec projection publique (sans `passwordHash`).
-
-**B. Sécurité**
-
-- Hash **argon2** (`password.util.js`).
-- Unicité de l'email (contrainte `@unique` + règle applicative).
-- Rôle `LIBRARIAN` par défaut.
-
-**C. Architecture**
-
-- Socle en couches : routes, middlewares, controllers, services, repositories,
-  rules, helpers, builders, validators, views.
-- Barrels par couche ; imports via les barrels.
-- Configuration validée avec Joi ; gestion centralisée des erreurs.
-- Prettier pour le formatage.
-
-**D. Documentation**
-
-- Index global, référence transverse (`docs/reference/`) et documentation par
-  domaine (`docs/domains/auth/`).
-- Référence endpoint et annexes (`01-authentication.md`, `99-annexes.md`).
-- Guide de démarrage (`GUIDE.md`) et protocole de mise à jour
-  (`docs/internal/ai-update-protocol.md`).
-
----
-
-## 🗺️ À venir
-
-- Connexion (`POST /auth/login`), refresh et logout (JWT).
-- Vérification d'email par code.
-- CRUD livres et membres.
-- Prêts : emprunt, retour, retards et amendes.
-
----
-
-**Dernière mise à jour** : 6 décembre 2026
-**Version** : 0.1.0
+[non publié]: https://github.com/aristide-ghd/layered-backend-architecture/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/aristide-ghd/layered-backend-architecture/releases/tag/v0.1.0
