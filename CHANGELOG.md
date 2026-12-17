@@ -38,6 +38,10 @@ correspondante ; ce document présente l'impact par version.
   `.env.test`) et `integration` (HTTP + base réelle), scripts `test:unit`,
   `test:unit:watch` et `test:integration`, smoke tests déplacés dans
   `tests/integration/app.routes.test.js` et `tests/README.md` actualisé.
+- **[Docs]** Documentation auth et README corrigés (variables `JWT_ACCESS_SECRET` et
+  `JWT_REFRESH_SECRET`, dates et état réel du dépôt) ; ajout du guide générique
+  d'intégration Jest et de sa note d'implémentation dans `docs/testing/`, avec mise à jour
+  des index, de l'architecture et du protocole.
 
 ## [0.1.0] - 2026-12-14
 

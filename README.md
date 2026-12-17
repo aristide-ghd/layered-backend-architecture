@@ -28,6 +28,8 @@ Guides transverses :
 - [Validation des données](docs/validation/validation-donnees.md)
 - [Intégration email](docs/email/guide-integration-email.md) et son
   [implémentation dans le projet](docs/email/implementation-email-layered-backend.md)
+- [Intégration Jest](docs/testing/guide-integration-jest.md) et son
+  [implémentation dans le projet](docs/testing/implementation-jest-layered-backend.md)
 - [Documentation API par domaine](docs/api/README.md)
 - [Protocole de mise à jour IA](docs/internal/ai-update-protocol.md)
 

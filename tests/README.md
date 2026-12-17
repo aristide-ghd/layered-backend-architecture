@@ -3,6 +3,9 @@
 Ce document décrit l'organisation du dossier `tests/`, les conventions appliquées
 et la façon dont les projets Jest sont exécutés.
 
+- Guide générique : [Intégrer Jest dans un projet Node.js](../docs/testing/guide-integration-jest.md)
+- Implémentation dans le projet : [Intégration de Jest dans layered-backend-architecture](../docs/testing/implementation-jest-layered-backend.md)
+
 ## Objectif
 
 La suite couvre deux niveaux distincts :
