@@ -28,6 +28,7 @@ Guides transverses :
 - [Validation des données](docs/validation/validation-donnees.md)
 - [Guide générique d'intégration email](docs/email/guide-integration-email.md)
 - [Documentation API par domaine](docs/api/README.md)
+- [Protocole de mise à jour IA](docs/internal/ai-update-protocol.md)
 
 ## Stack
 
