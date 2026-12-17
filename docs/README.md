@@ -43,6 +43,7 @@ Documentation complète de l'API de gestion de prêts de bibliothèque
 ### **Email**
 
 - ✉️ [**Guide d'intégration email**](./email/guide-integration-email.md) - Guide générique (architecture SRP, indépendance fournisseur)
+- 🛠️ [**Implémentation (projet)**](./email/implementation-email-layered-backend.md) - Configuration `EMAIL_*`, providers SMTP/Brevo, mailer, templates et notifier
 
 ### **Processus**
 
